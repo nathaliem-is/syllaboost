@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>סילבוסט Syllaboost</title>
-<meta name="claude:search" content="A semester planner in Hebrew and English. A student enters class days, free hours and exam dates, uploads course syllabi, approves the deadlines found, and gets a daily study plan for assignments, quizzes and exams, with a weekly chart and calendar export. Blue band with highlighter colors. Also: syllabus planner, workload calendar, assignment tracker.">
+<meta name="claude:search" content="A semester planner in Hebrew and English. A student pastes or loads a semester timetable, enters free hours, uploads course syllabi, approves the deadlines found, and gets a daily study plan for assignments, quizzes and exams, with a week-by-week view per course, a weekly chart and calendar export. Blue band with highlighter colors. Also: syllabus planner, workload calendar, assignment tracker.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20fill%3D%22%23cf7f5c%22%20d%3D%22M33%203c2%209%2014%2014%2014%2028a15%2015%200%200%201-30%200c0-6%203-10%206-14%201%204%203%206%205%207%201-8%201-15%205-21z%22/%3E%3Cpath%20fill%3D%22%23f3d58f%22%20d%3D%22M33%2023c1%205%206%207%206%2013a7%207%200%200%201-14%200c0-4%203-6%204-9%201%202%202%203%202.500%203%20.3-3%20.5-5%201.500-7z%22/%3E%3Cpath%20fill%3D%22%232f6468%22%20d%3D%22M5%2039c10-2%2019%200%2027%207%208-7%2017-9%2027-7v17c-10-2-19%200-27%205-8-5-17-7-27-5z%22/%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23dfebe8%22%20stroke-width%3D%222.500%22%20stroke-linecap%3D%22round%22%20d%3D%22M32%2047v12M12%2046c5%200%209%201%2013%204M52%2046c-5%200-9%201-13%204%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Varela+Round&display=swap">
 <style>
@@ -63,8 +63,8 @@ addEventListener('unhandledrejection',e=>{if(!e.reason?.code)fault('הפעולה
  <div class="row sp"><div class="logo row" style="gap:8px"><svg width="46" height="46" aria-hidden="true" viewBox="0 0 64 64"><path fill="#cf7f5c" d="M33 3c2 9 14 14 14 28a15 15 0 0 1-30 0c0-6 3-10 6-14 1 4 3 6 5 7 1-8 1-15 5-21z"/><path fill="#f3d58f" d="M33 23c1 5 6 7 6 13a7 7 0 0 1-14 0c0-4 3-6 4-9 1 2 2 3 2.500 3 .3-3 .5-5 1.500-7z"/><path fill="#2f6468" d="M5 39c10-2 19 0 27 7 8-7 17-9 27-7v17c-10-2-19 0-27 5-8-5-17-7-27-5z"/><path fill="none" stroke="#dfebe8" stroke-width="2.500" stroke-linecap="round" d="M32 47v12M12 46c5 0 9 1 13 4M52 46c-5 0-9 1-13 4"/></svg><span id="logo">סילבוסט</span></div><div class="row"><button id="acc" aria-expanded="false" aria-controls="accP" data-t="acc">נגישות</button><button id="lang" lang="en">English</button></div></div>
  <div id="accP" role="region" aria-labelledby="acc" hidden><div class="row"><label><span data-t="aSize">גודל טקסט</span><select id="a-size"><option value="100">100%</option><option value="115">115%</option><option value="130">130%</option><option value="150">150%</option></select></label><label class="ck"><input type="checkbox" id="a-hc"><span data-t="aHc">ניגודיות גבוהה</span></label><label class="ck"><input type="checkbox" id="a-sp"><span data-t="aSp">ריווח טקסט מוגדל</span></label></div>
  <p class="small" data-t="aText">אפשר להפעיל את כל הדף מהמקלדת: Tab למעבר, Enter או רווח להפעלה. מידע שמוצג בגרף מופיע גם כטקסט בתוכנית השבועית. ההתאמות נשמרות בדפדפן הזה.</p></div>
- <h1 id="find" style="margin-top:26px">הסמסטר במבט אחד</h1>
- <p id="sub"></p>
+ <h1 id="find" style="margin-top:22px">הסמסטר במבט אחד</h1>
+ <p id="who" class="mute" dir="auto"></p><p id="sub"></p>
  <div class="row sp small" id="demo"><span data-t="demo">זו דוגמה: הקורסים והמועדים בדויים. היא תיעלם כשיוזנו פרטים או סילבוס.</span><button id="clear" data-t="clear">להתחיל סמסטר ריק</button></div>
  <ul id="gaps" hidden></ul>
  <div id="chart" role="group" data-l="chartL"></div><div id="axis" aria-hidden="true"></div>
@@ -89,7 +89,18 @@ addEventListener('unhandledrejection',e=>{if(!e.reason?.code)fault('הפעולה
 <section class="band" id="heads" style="padding-top:0" aria-labelledby="heads-h"><div class="g2"><div><h2 tabindex="-1" id="heads-h" data-t="alH">שימו לב</h2><ul id="al"></ul></div><div><h2 data-t="hoH">חגים ואירועים קרובים</h2><ul id="ho"></ul></div></div></section>
 
 <style>
+#tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}#tabs button[aria-pressed=true]{background:var(--c,var(--act));color:var(--dark);border-color:var(--dark)}#tabs button[aria-pressed=true]:first-child{color:var(--on)}
+.wr{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1fr);gap:8px 28px;padding:12px 10px;border-top:1px solid var(--line)}.wr.now{background:var(--soft);border-radius:12px}.wr ul{list-style:none;margin:0;padding:0}.wr li+li{margin-top:6px}
+.wh{font-family:Fredoka,"Varela Round",Arial,sans-serif;font-weight:500;color:var(--mute);border:0;padding-block:0}
+@media(max-width:640px){.wr{grid-template-columns:minmax(0,1fr)}.wh{display:none}}[data-big] .wr{grid-template-columns:minmax(0,1fr)}
+</style>
+<section class="band" id="sem" style="padding-top:0" aria-labelledby="sem-h"><h2 tabindex="-1" id="sem-h" data-t="semH">הסמסטר לפי קורס</h2><p class="mute" data-t="semP">השיעורים מלוח הסמסטר, הנושאים והמטלות מהסילבוס, ושעות הלמידה שתוכננו, שבוע אחרי שבוע.</p>
+ <label id="perB" style="max-width:260px;margin-top:12px"><span data-t="perT">תקופה</span><select id="per"></select></label><div id="tabs" role="group"></div><div id="semV"></div></section>
+
+<style>
 #me{background:var(--soft)}#me .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:16px}
+#sch-v label{display:grid;grid-template-columns:22px minmax(130px,340px) minmax(0,1fr);gap:12px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:1rem;font-weight:400}#sch textarea{max-width:760px}textarea{unicode-bidi:plaintext;text-align:start}
+@media(max-width:560px){#sch-v label{grid-template-columns:22px minmax(0,1fr)}#sch-v label input:not([type=checkbox]),#sch-v label b{grid-column:2}}
 #wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:8px}#wd fieldset{border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;margin:0;background:var(--bg)}#wd fieldset:has(:checked){border-color:var(--act)}
 #days .s .chip{width:fit-content;max-width:100%}#wd legend{font-weight:600;padding-inline:4px}#wd label.ck{font-size:0.875rem;gap:6px}
 @media(max-width:900px){#wd{grid-template-columns:minmax(0,1fr)}#wd fieldset{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}}
@@ -97,8 +108,18 @@ addEventListener('unhandledrejection',e=>{if(!e.reason?.code)fault('הפעולה
 </style>
 <section class="band" id="me" aria-labelledby="me-h"><h2 tabindex="-1" id="me-h" data-t="meH">הפרטים שלי</h2><p class="mute" data-t="meP">לפי ימי הלימודים והשעות הפנויות הכלי מחליט מתי לעבוד על כל דבר.</p>
  <div class="g"><label><span data-t="myName">שם פרטי</span><input id="name" maxlength="40" autocomplete="given-name" dir="auto"></label>
+ <label><span data-t="deg">שם התואר</span><input id="deg" maxlength="80" dir="auto"></label><label><span data-t="inst">מקום הלימודים</span><input id="inst" maxlength="80" dir="auto" autocomplete="organization"></label><label><span data-t="track">מסלול, שנה או מחזור</span><input id="track" maxlength="80" dir="auto"></label>
  <label><span data-t="start">תחילת הסמסטר</span><input type="date" id="start"></label><label><span data-t="end">יום הלימודים האחרון</span><input type="date" id="end"></label>
  <label><span data-t="exh">שעות לימוד ליום בתקופת המבחנים</span><input type="number" id="exh" min="0" max="16" step="0.5"></label></div>
+<div id="sch"><h3 data-t="schH">לוח הסמסטר</h3>
+  <p class="mute small" data-t="schP">שלוש דרכים: לטעון קובץ, להדביק טבלה או רשימה, או להוסיף שיעורים ידנית. הכלי מזהה קורסים, ימים, שעות, תאריכים וחופשות.</p>
+  <textarea id="sch-t" rows="6" style="margin-top:8px" aria-labelledby="sch-l"></textarea><span id="sch-l" hidden data-t="schL">רשימת לוח הסמסטר</span>
+  <div class="row" style="margin-top:8px"><button class="main" id="sch-go" data-t="schGo">לקרוא את הלוח</button><button id="sch-fb" data-t="schFile">לטעון קובץ לוח</button><input type="file" id="sch-f" hidden accept=".pdf,.docx,.xlsx,.csv,.txt"></div>
+  <p id="sch-m" role="status" style="margin-top:8px;font-weight:500"></p><div id="sch-v"></div>
+  <details id="manB"><summary data-t="manH">להוסיף שיעור ידנית</summary><form id="man" class="g" style="margin-top:6px;align-items:end"><label><span data-t="course0">קורס</span><input id="m-n" list="cl" required maxlength="100" dir="auto"></label>
+   <label><span data-t="manW">מתי</span><select id="m-w"></select></label><label id="m-dl" hidden><span data-t="manD">תאריך השיעור</span><input type="date" id="m-d"></label>
+   <label><span data-t="manA">משעה</span><input type="time" id="m-a" required></label><label><span data-t="manB">עד שעה</span><input type="time" id="m-b" required></label><button data-t="manAdd">להוסיף שיעור</button></form></details>
+  <details id="clsB" hidden><summary id="clsS"></summary><div id="clsL"></div></details></div>
  <h3 data-t="wdH">ימי לימודים ושעות פנויות ללמידה עצמית</h3><div id="wd"></div>
  <h3 data-t="restH">שבת, חגים וימים בלי לימודים</h3>
  <div class="g" style="margin-top:4px"><label><span data-t="rest">מנוחה שבועית</span><select id="rest"><option value="sat" data-t="rSat">שומרי שבת: בלי למידה בשבת</option><option value="we" data-t="rWe">כל סוף השבוע: בלי שישי ושבת</option><option value="" data-t="rNo">בלי החרגה, לפי השעות שמילאתי</option></select></label>
@@ -122,7 +143,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var
  <p class="mute" data-t="addP">בעברית, באנגלית או מעורב. הכלי מאתר מטלות, בחנים, מבחנים, מועדים ומשקלים, ושום דבר לא נכנס לתוכנית בלי אישור שלך.</p>
  <div class="two"><div>
   <label id="drop" for="file"><strong data-t="pick">לבחור קבצים או לגרור לכאן</strong><span class="mute small" data-t="kinds">PDF, ‏Word, ‏Excel, ‏CSV או טקסט. סילבוס אחד לכל קורס, או טבלה עם כמה קורסים.</span><input type="file" id="file" multiple accept=".pdf,.docx,.xlsx,.csv,.txt,.md,image/*"></label>
-  <details id="pasteBox"><summary data-t="pasteS">או להדביק טקסט</summary><textarea id="paste" rows="6" dir="auto" data-p="pasteP" placeholder="כאן מדביקים את תוכן הסילבוס"></textarea><div class="row" style="margin-top:8px"><button class="main" id="read" data-t="read">לקרוא את הטקסט</button></div></details>
+  <details id="pasteBox"><summary data-t="pasteS">או להדביק טקסט</summary><textarea id="paste" rows="6" data-p="pasteP" placeholder="כאן מדביקים את תוכן הסילבוס"></textarea><div class="row" style="margin-top:8px"><button class="main" id="read" data-t="read">לקרוא את הטקסט</button></div></details>
   <div class="row"><p id="msg" role="status"></p><button id="stop" hidden data-t="stop">לעצור</button></div>
  <label class="ck"><input type="checkbox" id="reads"><span data-t="reads">לכלול גם קריאה שבועית</span></label>
   <div id="aiBox" hidden><label class="ck"><input type="checkbox" id="ai"><span data-t="ai">להיעזר ב-Claude בקריאה</span></label><p class="mute small" data-t="aiP">לא חובה. עוזר בקובץ סרוק, בתמונה או בסילבוס בניסוח חופשי. הקובץ נשלח ל-Claude ונחשב בשימוש שלך.</p></div>
@@ -149,7 +170,7 @@ blockquote{margin:8px 0;padding:0;font-size:0.9375rem}blockquote span{background
  <p class="mute" data-t="revP">כדאי להשוות כל מועד לציטוט מהסילבוס. רק מה שאושר נכנס לגרף וליומן.</p><div id="pend"></div></section>
 
 <section class="band" id="plan" aria-labelledby="plan-h">
- <div class="row sp"><h2 tabindex="-1" id="plan-h" data-t="planH">התוכנית</h2><button id="new" data-t="new">להוסיף מטלה ידנית</button></div>
+ <div class="row sp"><h2 tabindex="-1" id="plan-h" data-t="planH">כל המטלות</h2><button id="new" data-t="new">להוסיף מטלה ידנית</button></div>
  <div class="row" style="margin-block:8px"><label style="flex:0 1 240px"><span data-t="filter">קורס</span><select id="filter"></select></label><label class="ck" style="align-self:end"><input type="checkbox" id="showDone"><span data-t="showDone">להציג גם מה שהושלם</span></label></div>
  <div id="newForm" class="item" hidden></div><div id="list"></div>
 </section>
@@ -159,17 +180,31 @@ blockquote{margin:8px 0;padding:0;font-size:0.9375rem}blockquote span{background
 #courses input{border-inline-start:10px solid var(--c)}
 @media(max-width:560px){#courses .item{grid-template-columns:minmax(0,1fr) auto}#courses .item input{grid-column:1/-1}}
 #out{background:var(--soft)}
+#imp{margin:6px 0 10px;padding-inline-start:22px;max-width:76ch}#imp li{padding:4px 0}.lk{display:inline-flex;align-items:center;min-height:44px;color:var(--act);font-weight:500}#imp .row{gap:4px 24px}
 #toast:empty{padding:0;border:0}#toast{position:fixed;bottom:16px;inset-inline:16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--dark);color:#fff;border:1px solid #fff5;padding:8px 18px;border-radius:22px;--act:#f4e9c4;z-index:5}
 </style>
 <section class="band" id="cs" style="padding-top:0" aria-labelledby="cs-h"><h2 tabindex="-1" id="cs-h" data-t="csH">הקורסים</h2><div id="courses"></div></section>
 <section class="band" id="out" aria-labelledby="out-h"><h2 tabindex="-1" id="out-h" data-t="outH">להעביר ליומן או ל-Excel</h2>
- <p class="mute" data-t="outP">קובץ אחד ל-Google Calendar, ל-Outlook וליומן של Apple, עם תזכורת יום לפני כל הגשה. ב-Excel יש גיליון מטלות וגיליון של התוכנית היומית.</p>
- <label class="ck"><input type="checkbox" id="starts"><span data-t="starts">להוסיף גם את זמני הלמידה לכל יום. אם התוכנית תשתנה, צריך למחוק את הישנים מהיומן</span></label>
+ <p class="mute" data-t="outP">קובץ אחד ל-Google Calendar, ל-Outlook וליומן של Apple. כדאי לייבא אותו ליומן חדש ונפרד: כשהתוכנית משתנה מוחקים את היומן ומייבאים שוב, ואפשר גם לשתף אותו עם אחרים דרך היומן. ב-Excel יש גיליון מטלות וגיליון תוכנית יומית.</p>
+ <fieldset style="border:0;padding:0;margin:8px 0 0"><legend class="small" style="font-weight:600;padding:0" data-t="calW">מה להכניס ליומן</legend><div class="row" style="gap:0 24px">
+  <label class="ck"><input type="checkbox" id="k-c" checked><span data-t="calC">שיעורים, כאירועים בשעות שלהם</span></label><label class="ck"><input type="checkbox" id="k-d" checked><span data-t="calD">הגשות ומבחנים, עם תזכורת</span></label><label class="ck"><input type="checkbox" id="k-s" checked><span data-t="calS">משימות למידה לכל יום</span></label></div></fieldset>
+ <label style="max-width:460px;margin-bottom:12px"><span data-t="calA">איך להכניס את משימות הלמידה</span><select id="k-a"><option value="e" data-t="calE">כפריט של יום שלם: Google, ‏Outlook, ‏Apple</option><option value="t" data-t="calT">כמשימה לסימון: יומנים שמייבאים משימות, כמו Thunderbird</option></select></label>
  <div class="row"><button class="main" id="ics" data-t="ics">להוריד קובץ יומן</button><button id="xlsx" data-t="xlsx">להוריד Excel</button><button id="csv" data-t="csv">להוריד CSV</button><button id="copy" data-t="copy">להעתיק כרשימה</button></div>
+ <h3 data-t="impH">איך מכניסים ליומן</h3>
+ <ol id="imp"><li data-t="imp1">מורידים את קובץ היומן בכפתור שלמעלה.</li><li><span data-t="imp2">פותחים את עמוד הייבוא של היומן שלך, ונכנסים שם לחשבון:</span>
+  <div class="row"><a class="lk" href="https://calendar.google.com/calendar/u/0/r/settings/export" target="_blank" rel="noopener">Google Calendar</a><a class="lk" href="https://outlook.live.com/calendar/0/addcalendar" target="_blank" rel="noopener" data-t="impO">Outlook פרטי</a><a class="lk" href="https://outlook.office.com/calendar/addcalendar" target="_blank" rel="noopener" data-t="impW">Outlook של עבודה או לימודים</a></div></li>
+  <li data-t="imp3">בוחרים שם את הקובץ syllaboost.ics ומאשרים. ב-Google עושים זאת מהמחשב, והאירועים יופיעו גם בטלפון.</li></ol>
+ <p class="small mute" data-t="imp4">ב-iPhone, ב-iPad וב-Mac פותחים את הקובץ שהורד, והיומן של Apple מציע להוסיף את האירועים. סילבוסט לא מתחבר לחשבון שלך ולא רואה את היומן.</p>
  <h3 data-t="howH">איך נבנית התוכנית</h3>
  <p class="small mute" data-t="howP">לכל סוג מטלה יש הערכת שעות התחלתית שאפשר לשנות. המטלות נכנסות לפי סדר המועדים לימים הכי פנויים שלפני כל מועד: עד 5 שבועות לפני עבודה, 24 ימים לפני מבחן ו-8 ימים לפני בוחן או תרגיל. אם אין מקום, מתחילים מוקדם יותר, ומה שעדיין לא נכנס מוצג כשעות חסרות. התוכנית מתעדכנת בכל יום לפי מה שסומן כבוצע. המועד הקובע הוא תמיד זה שבאתר הקורס.</p>
  <p class="small mute" id="saved" style="margin-top:14px"></p>
 </section>
+<section class="band" id="shr" aria-labelledby="shr-h"><h2 tabindex="-1" id="shr-h" data-t="shH">לשתף עם אחרים</h2>
+ <p class="mute" data-t="shP">חברים לתואר מקבלים את לוח השיעורים, הנושאים, המטלות והמועדים, ומוסיפים שעות פנויות משלהם. השם, השעות הפנויות, האירועים האישיים וההתקדמות שלך לא נשלחים.</p>
+ <div class="row" style="margin-top:12px"><button class="main" id="sh-c" data-t="shC">להעתיק קוד שיתוף</button><button id="sh-l" data-t="shL" hidden>להעתיק קישור</button><button id="sh-f" data-t="shF">להוריד קובץ שיתוף</button></div>
+ <h3 data-t="shIn">קיבלתי שיתוף</h3><label style="max-width:760px"><span data-t="shT">להדביק כאן את הקוד</span><textarea id="sh-t" rows="3" dir="ltr"></textarea></label>
+ <div class="row" style="margin-top:8px"><button class="main" id="sh-go" data-t="shGo">לפתוח את השיתוף</button><button id="sh-fb" data-t="shFb">לטעון קובץ שיתוף</button><input type="file" id="sh-i" hidden accept=".json,.txt"></div>
+ <p id="sh-m" role="status" style="margin-top:10px"></p><button class="main" id="sh-ok" hidden data-t="shOk">להוסיף לתוכנית שלי</button></section>
 </main>
 <footer class="band" style="padding-block:24px"><p><span data-t="by">האתר נבנה על ידי</span> <bdi lang="he">נטלי מהרבן</bdi> · <span data-t="tel">טלפון:</span> <a href="tel:+972507308407" dir="ltr" style="color:var(--act);display:inline-block;padding-block:10px">050-7308407</a></p></footer>
 <div id="toast" class="row" role="status"></div>
@@ -286,8 +321,8 @@ const Core = (() => {
       }
       if (rem > 0) short[t.id] = rem;
     }
-    const weeks = [], end = list.length ? list[list.length - 1].due : today;
-    for (let w = week(today); w <= end && weeks.length < 60; w = add(w, 7)) {
+    const weeks = [], end = list.length ? list[list.length - 1].due : today, until = set.until > end ? set.until : end;
+    for (let w = week(today); w <= until && weeks.length < 60; w = add(w, 7)) {
       const m = {}; let c = 0;
       for (let i = 0; i < 7; i++) {
         const d = add(w, i);
@@ -419,6 +454,223 @@ const Core = (() => {
     return null;
   }
 
+  // ---- Semester timetable: weekly classes, breaks and key dates ----
+  const DN = '(ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת|[א-וש](?![א-ת]))';
+  const DH = new RegExp(`(?:^|\\|\\s*|יום\\s+|ימי\\s+)${DN}['׳]?(?=[\\s|,:;\\-–]|$)(?:\\s*(?:,|ו-?)\\s*(?:יום\\s+)?${DN}['׳]?(?=[\\s|,:;\\-–]|$))?`);
+  const DE = /\b(sun|mon|tue|wed|thu|fri|sat)(?:s|r|rs|nes|ur)?(?:day)?s?\b/i;
+  const TM = /(\d{1,2})(?:[:.](00|15|30|45|[0-5]\d(?<=:\d\d)))?\s*[-–]\s*(\d{1,2})(?:[:.](00|15|30|45|[0-5]\d(?<=:\d\d)))?/;
+  const dn = x => { const i = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'].indexOf(x); return i >= 0 ? i : 'אבגדהוש'.indexOf(x); };
+  function weekdays(s) {
+    let m = DH.exec(s); if (m) return { d: [m[1], m[2]].filter(Boolean).map(dn), raw: m[0] };
+    m = /\b(sun|mon|tue|wed|thu|fri|sat)\w*\s*(?:&|and|,)\s*(sun|mon|tue|wed|thu|fri|sat)\w*/i.exec(s); const E = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+    if (m) return { d: [m[1], m[2]].map(x => E.indexOf(x.toLowerCase())), raw: m[0] };
+    m = DE.exec(s); return m ? { d: [['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'].indexOf(m[1].toLowerCase())], raw: m[0] } : null;
+  }
+  function times(s) {
+    const m = TM.exec(s); if (!m) return null;
+    let [a, b] = [+m[1], +m[3]]; if (a > 23 || b > 23 || a === b) return null;
+    if (a > b) [a, b] = [b, a]; // "12:00-10:00" copied from a right-to-left page
+    const sw = +m[1] > +m[3];
+    return a < 7 ? null : { a: `${pad(a)}:${(sw ? m[4] : m[2]) || '00'}`, b: `${pad(b)}:${(sw ? m[2] : m[4]) || '00'}`, raw: m[0] };
+  }
+  const NOT = /^(?:חדר|בניין|כיתה|אולם|room|bldg|building|ד["״]ר|פרופ|מר |גב|dr\b|prof|zoom|זום|שעה|[\d\s\-–.:]+$)/i;
+  const nameOf = s => s.split(/\s*[|,;]\s*|\s+[-–]\s+/).map(x => x.replace(/^[\s:.\-–]+|[\s:.\-–]+$/g, '').replace(/\s+/g, ' ')).find(x => /[A-Za-zא-ת]{2}/.test(x) && !NOT.test(x)) || '';
+  function schedule(sheets, set, today) {
+    const cls = [], ev = [], exams = [], sem = [], mt = []; let start = '', end = '', cur = null;
+    const addC = (n, d, a, b) => { if (!n || d < 0) return; const o = cls.find(c => c.n === n && c.d === d && (c.b === a || c.a === a)); if (o) { if (b > o.b) o.b = b; } else cls.push({ n: n.slice(0, 100), d, a, b }); };
+    for (const rows of sheets) {
+      let grid = null; cur = null; let head = null;
+      for (const r of rows) {
+        const line = r.filter(Boolean).join(' | ').replace(/\s+/g, ' ').trim(); if (!line) continue;
+        const ds = r.map(c => c.length < 14 ? weekdays(c) : null);
+        if (ds.filter(Boolean).length >= 3) { grid = ds.map(x => x ? x.d[0] : -1); continue; } // a grid: days across, hours down
+        if (grid) {
+          const j = r.findIndex((c, j) => grid[j] < 0 && (times(c) || /^\d{1,2}[:.]\d\d$/.test(c)));
+          if (j >= 0) {
+            const one = /^(\d{1,2})[:.](\d\d)$/.exec(r[j]), t = times(r[j]) || { a: pad(one[1]) + ':' + one[2], b: pad(+one[1] + 1) + ':' + one[2] };
+            r.forEach((c, k) => { if (c && grid[k] >= 0 && k !== j) addC(nameOf(c.replace(/\n/g, ' | ')), grid[k], t.a, t.b); }); continue;
+          }
+        }
+        const ci = r.findIndex(c => /^(?:שם ה)?קורס$|^course(?: name| title)?$/i.test(c));
+        if (ci >= 0 && r.length > 2) { head = ci; continue; }
+        const t = times(line), body = t ? line.replace(t.raw, ' ') : line, d1 = findDate(body, set, today);
+        if (d1) {
+          let a = d1.date, b = '', rest = body.replace(d1.raw, ' ');
+          const d2 = findDate(rest, set, today);
+          if (d2) { b = d2.date; rest = rest.replace(d2.raw, ' '); if (b < a) { if (diff(b, a) < 200 && !d2.year) [a, b] = [b, a]; else b = `${+b.slice(0, 4) + 1}${b.slice(4)}`; } }
+          else { const m = /(?<![\d.\/])(\d{1,2})\s*[-–]\s*$/.exec(body.slice(0, body.indexOf(d1.raw))); if (m) { const x = a.slice(0, 8) + pad(m[1]); if (valid(x) && x < a) { b = a; a = x; rest = rest.replace(m[0], ' '); } } }
+          const wd = weekdays(rest); if (wd && /יום|day/i.test(wd.raw)) rest = rest.replace(wd.raw, ' ');
+          if (t && !d2 && !['exam', 'quiz'].includes(kindOf(rest))) { const x = splitName(nameOf(rest)); if (x.n) { mt.push({ n: x.n, d: a, a: t.a, b: t.b, s: x.s }); continue; } }
+          const n = rest.replace(/[|]/g, ' ').replace(/\(\s*\)/g, ' ').replace(/(?:^|\s)(?:מ-?|עד|בין|מתאריך|from|to|until)(?=\s|$)/gi, ' ').replace(/^[\s\-–:,.;]+|[\s\-–:,.;]+$/g, '').replace(/\s+/g, ' ').slice(0, 80);
+          const brk = /חופש|פגרה|אין לימודים|ללא לימודים|לא יתקיימו|no class|\bbreak\b|recess|vacation|holiday/i.test(rest), per = /תקופת|מועדי|period/i.test(rest);
+          if (!brk && !per && /סמסטר|לימודים|semester|classes|term\b/i.test(rest) && (b || /תחיל|פתיח|ראשון|סיום|סוף|אחרון|start|begin|first|end|last/i.test(rest))) {
+            if (b) sem.push([a, b]); else if (/סיום|סוף|אחרון|\bend|\blast/i.test(rest)) sem.push(['', a]); else sem.push([a, '']);
+          } else if (!brk && !per && !b && ['exam', 'quiz'].includes(kindOf(rest))) {
+            const type = kindOf(rest), c = n.replace(/מועד [אב]['׳]?|מבחן|בחינה|בחינת|בוחן|מסכם|אמצע|\b(?:final|midterm|exam|quiz)\b/gi, ' ').replace(/^\s*ב(?=[א-ת]{3})/, '').replace(/^[\s\-–:,]+|[\s\-–:,]+$/g, '').replace(/\s+/g, ' ');
+            if (!/מועד ב/.test(rest)) exams.push({ n: c, type, due: a, q: line.slice(0, 220) });
+          } else ev.push({ n: n || line.slice(0, 80), a, b: b || a, nc: brk });
+          continue;
+        }
+        const w = weekdays(body);
+        if (w && !t && body.replace(w.raw, '').replace(/יום|[\s:|.\-–]/g, '').length < 2) { cur = w.d; continue; } // a line with only the day is a heading
+        if (t && (w || cur)) { const n = head !== null && r[head] ? r[head] : nameOf(w ? body.replace(w.raw, ' | ') : body); for (const d of w ? w.d : cur) addC(n, d, t.a, t.b); }
+      }
+    }
+    // Pair starts with ends and keep the semester that is running now, or the next one.
+    const S1 = sem.map(x => x[0]).filter(Boolean).sort(), E1 = sem.map(x => x[1]).filter(Boolean).sort();
+    end = E1.find(e => e >= today) || E1[E1.length - 1] || ''; start = S1.filter(x => !end || x < end).pop() || '';
+    return { cls: cls.sort((a, b) => a.d - b.d || (a.a < b.a ? -1 : 1)), ev, exams, mt, per: [], start, end };
+  }
+
+  // ---- Timetables that give every meeting its own date ----
+  // "Course - lecture", "Course - meeting 3", "Course - end" are one course with a note.
+  function splitName(x) {
+    let n = x.replace(/\s+/g, ' ').trim(); const s = [];
+    for (let m; (m = /^(.{2,}?)\s*[-–]\s*(הרצאה|תרגיל|תרגול|מעבדה|סמינר|סדנה|מפגש\s*\d+|סיום|lecture|tutorial|exercise|lab|meeting\s*\d+|session\s*\d+|end)\s*$/i.exec(n));) { s.unshift(m[2]); n = m[1].trim(); }
+    return { n: n.slice(0, 100), s: s.join(', ') };
+  }
+  const PER = /^(?:סמסטר\s*(?:[אבג]['׳]?|קיץ|חורף|אביב)|חופשה בין ה?סמסטרים|(?:first|second|fall|spring|summer|winter)\s+(?:semester|term)|semester\s+(?:[ab12]))\s*$/i;
+  const HD = /^(?:תאריך|date)/i, HT = /^(?:שעות|שעה|time|hours)/i, HC = /קורס|פירוט|course|subject/i;
+  function collect() {
+    const mt = [], ev = [], per = []; let p = null;
+    return {
+      period(n) { per.push(p = { n: n.replace(/\s+/g, ' ').trim(), a: '', b: '' }); },
+      meet(d, t, c) { const x = splitName(c); if (!x.n || mt.some(m => m.d === d && m.a === t.a && m.n === x.n)) return; mt.push({ n: x.n, d, a: t.a, b: t.b, s: x.s }); if (p) { if (!p.a || d < p.a) p.a = d; if (d > p.b) p.b = d; } },
+      label(d, n, nc) {
+        n = n.replace(/\s+/g, ' ').trim().slice(0, 80); if (!/[A-Za-zא-ת]{2}/.test(n)) return;
+        const o = ev.find(e => e.n === n && e.nc === nc && Math.abs(diff(e.b, d)) <= 14); if (o) { if (d > o.b) o.b = d; if (d < o.a) o.a = d; } else ev.push({ n, a: d, b: d, nc });
+      },
+      done() { return mt.length ? { cls: [], exams: [], mt: mt.sort((a, b) => a.d + a.a < b.d + b.a ? -1 : 1), ev: ev.sort((a, b) => a.a < b.a ? -1 : 1), per: per.filter(x => x.a), start: '', end: '' } : null; }
+    };
+  }
+  // Table rows (Excel, Word, pasted table). One or more groups of date | hours | course side by side.
+  function gridTable(rows, set, today) {
+    const C = collect(); let G = null;
+    for (const r of rows) {
+      const c = r.map(x => String(x || '').trim()), one = [...new Set(c.filter(Boolean))];
+      if (one.length === 1 && PER.test(one[0])) { C.period(one[0]); continue; }
+      const di = c.map((x, i) => HD.test(x) && x.length < 25 ? i : -1).filter(i => i >= 0);
+      if (di.length && c.some(x => HT.test(x))) {
+        const g = di.map((d, k) => { const lim = di[k + 1] ?? c.length, f = re => c.findIndex((x, i) => i > d && i < lim && re.test(x)); return { d, t: f(HT), c: f(HC), cur: '' }; }).filter(x => x.t > 0 && x.c > 0);
+        if (g.length) { G = g; continue; }
+      }
+      if (G) for (const g of G) {
+        const f = findDate(c[g.d] || '', set, today);
+        if (f) { g.cur = f.date; const note = c[g.d].replace(f.raw, ' ').replace(/^[\s|\-–]+/, ''); if (note.trim()) C.label(g.cur, note, false); }
+        if (!g.cur) continue;
+        const t = times(c[g.t] || ''), n = c[g.c] || '';
+        if (t) { if (n) C.meet(g.cur, t, n); } else if (n || c[g.t]) { if (f || c[g.t] === n) C.label(g.cur, n || c[g.t], true); }
+      }
+    }
+    return C.done();
+  }
+  // The same table inside a PDF, read by position on the page. pages: arrays of pdf.js text items.
+  function posTable(pages, set, today) {
+    const I = [];
+    pages.forEach((p, k) => p.forEach(i => { if (i.str.trim()) I.push({ i, s: i.str.trim(), x0: i.transform[4], x1: i.transform[4] + i.width, xc: i.transform[4] + i.width / 2, p: k * 5000 - i.transform[5], f: Math.abs(i.transform[3]) || 10 }); }));
+    I.sort((a, b) => a.p - b.p);
+    const C = collect(), marks = [];
+    for (const h of I) if (HD.test(h.s) && h.s.length < 12) {
+      const row = I.filter(o => Math.abs(o.p - h.p) < 4), T = row.filter(o => HT.test(o.s)).sort((a, b) => Math.abs(a.xc - h.xc) - Math.abs(b.xc - h.xc));
+      if (T.length && row.some(o => HC.test(o.s)) && !marks.some(m => m.t === 'h' && Math.abs(m.p - h.p) < 4)) marks.push({ t: 'h', p: h.p, row });
+    }
+    if (!marks.length) return null;
+    const rtl = (m => { const d = m.row.find(o => HD.test(o.s)), t = m.row.filter(o => HT.test(o.s)).sort((a, b) => Math.abs(a.xc - d.xc) - Math.abs(b.xc - d.xc))[0]; return t.xc < d.xc; })(marks[0]);
+    for (const o of I) if (PER.test(o.s)) marks.push({ t: 'p', p: o.p, n: o.s });
+    marks.sort((a, b) => a.p - b.p);
+    const H = marks.filter(m => m.t === 'h');
+    H.forEach((m, hi) => {
+      const prev = marks.filter(x => x.t === 'p' && x.p < m.p && (!hi || x.p > H[hi - 1].p)).pop(); if (prev) C.period(prev.n);
+      const stop = H[hi + 1]?.p ?? 1e9, body = I.filter(o => o.p > m.p + 4 && o.p < stop);
+      const D = m.row.filter(o => HD.test(o.s)).sort((a, b) => rtl ? b.xc - a.xc : a.xc - b.xc);
+      D.forEach((d, k) => {
+        const T = m.row.filter(o => HT.test(o.s) && (rtl ? o.xc < d.xc : o.xc > d.xc)).sort((a, b) => Math.abs(a.xc - d.xc) - Math.abs(b.xc - d.xc))[0]; if (!T) return;
+        const w = Math.abs(d.xc - T.xc), nx = D[k + 1], inD = o => Math.abs(o.xc - d.xc) < w / 2;
+        const inG = o => !inD(o) && (rtl ? o.xc < d.xc && (!nx || o.xc > nx.xc + w / 2) : o.xc > d.xc && (!nx || o.xc < nx.xc - w / 2));
+        const dates = [], notes = [];
+        for (const o of body.filter(inD)) { const f = findDate(o.s, set, today); if (f) dates.push({ p: o.p, d: f.date }); else notes.push(o); }
+        if (!dates.length) return;
+        const at = p => dates.filter(x => x.p <= p + 5).pop();
+        const slots = [], text = []; let open = null;
+        for (const o of body.filter(inG)) {
+          const isT = /^[\d:.\s\-–]+$/.test(o.s) && /\d[:.]\d\d/.test(o.s) && Math.abs(o.xc - T.xc) < w * .6;
+          if (!isT) { text.push(o); continue; }
+          if (open && !times(o.s)) { const t = times(open.s + '-' + o.s.replace(/[-–\s]/g, '')); if (t) slots.push({ p: open.p, t }); open = null; }
+          else if (times(o.s)) { slots.push({ p: o.p, t: times(o.s) }); open = null; }
+          else open = { s: o.s.replace(/[-–\s]/g, ''), p: o.p };
+        }
+        slots.sort((a, b) => a.p - b.p);
+        const blocks = arr => { const B = []; for (const o of arr) { const b = B[B.length - 1]; if (b && o.p - b[b.length - 1].p < o.f * 1.95) b.push(o); else B.push([o]); } return B; };
+        const say = b => pdfText(b.map(o => o.i)).replace(/\s*\|\s*/g, ' ').replace(/\n/g, ' ');
+        for (const b of blocks(text)) {
+          const S = slots.filter(x => x.p >= b[0].p - 6 && x.p <= b[b.length - 1].p + 6);
+          if (S.length) S.forEach((x, i) => { const part = S.length === 1 ? b : b.filter(o => (i === 0 || o.p >= x.p - 6) && (i === S.length - 1 || o.p < S[i + 1].p - 6)), q = at(x.p); if (q && part.length) C.meet(q.d, x.t, say(part)); });
+          else { const q = at(b[0].p), n = q && dates[dates.indexOf(q) + 1]; if (q && !slots.some(x => x.p >= q.p - 6 && (!n || x.p < n.p - 6)) && b[0].p - q.p < 90) C.label(q.d, say(b), true); }
+        }
+        for (const b of blocks(notes)) { const q = at(b[0].p); if (q && b[0].p - q.p < 90) C.label(q.d, say(b), false); }
+      });
+    });
+    return C.done();
+  }
+  // "The meetings of the course 'X' are on: date, date ... between 20:00-21:30"
+  function listed(text, set, today) {
+    const L = text.split('\n').map(x => x.trim()), out = [];
+    L.forEach((l, i) => {
+      const m = /(?:קורס|course)[^'"׳״“]{0,30}['"׳״“]([^'"׳״”]{3,80})['"׳״”]/i.exec(l); if (!m) return;
+      const ds = []; let t = null;
+      for (const x of L.slice(i, i + 25)) { const body = times(x) ? x.replace(times(x).raw, ' ') : x, d = findDate(body, set, today); if (d) ds.push(d.date); if ((t = times(x))) break; if (!d && ds.length && x) break; }
+      if (t) for (const d of ds) out.push({ n: m[1].trim(), d, a: t.a, b: t.b, s: /זום|zoom/i.test(l) ? 'Zoom' : '' });
+    });
+    return out;
+  }
+  function about(text) {
+    const u = /(?:אוניברסיטת\s+[א-ת]+(?:[-\s](?:אילן|גוריון|אביב))?|האוניברסיטה\s+(?:העברית|הפתוחה)|(?:ה?מכללה|מכללת)\s+[א-ת\- ]{3,30}|הטכניון|[A-Z][\w-]+(?: [A-Z][\w-]+)? University|University of [A-Z]\w+)/.exec(text);
+    const t = /(?:לוח זמנים|מערכת שעות)[^\n]*?\s[-–]\s([^\n]{2,70})/.exec(text);
+    return { inst: u ? u[0].trim() : '', track: t ? t[1].trim().replace(/[,\s]+$/, '') : '' };
+  }
+
+  // Dates on which a course meets, without breaks, holidays and personal days off.
+  function meetings(set, name, closed) {
+    const c = (set.cls || []).filter(x => x.n === name), all = (set.mt || []).filter(x => x.n === name).map(x => ({ ...x }));
+    if (c.length && valid(set.start)) {
+      const end = valid(set.end) ? set.end : add(set.start, 97);
+      for (let d = set.start, i = 0; d <= end && i < 400; d = add(d, 1), i++) for (const x of c) if (x.d === day(d).getDay() && !closed(d)) all.push({ d, a: x.a, b: x.b, s: '' });
+    }
+    const out = []; // back-to-back hours on one date are one meeting
+    for (const x of all.sort((p, q) => p.d + p.a < q.d + q.a ? -1 : 1)) { const l = out[out.length - 1]; if (l && l.d === x.d) { if (x.b > l.b) l.b = x.b; if (x.s && !l.s.includes(x.s)) l.s += (l.s ? ', ' : '') + x.s; } else out.push({ d: x.d, a: x.a, b: x.b, s: x.s || '' }); }
+    return out;
+  }
+
+  // Lesson topics from a syllabus: "week 3: ...", "lesson 3 - ...", numbered table rows, or dated rows.
+  function topics(text, set, today) {
+    const out = [], nums = [];
+    for (const raw of text.split(/\r?\n/)) {
+      const l = raw.replace(/\s+/g, ' ').trim(); if (!l || l.length > 300 || PCT.test(l)) continue;
+      const m = /^(?:[|•*\-–]\s*)?(שבוע|שיעור|מפגש|הרצאה|week|lesson|session|lecture|class|meeting)\s*(?:מס(?:פר|['׳])?\s*)?#?(\d{1,2})(?!\d)/i.exec(l), k = m ? null : /^(\d{1,2})\s*(?:\||[.)](?!\d)|[:\-–](?!\d))\s*/.exec(l);
+      let rest = l.slice((m || k || [''])[0].length).replace(/^[\s|:.,\-–()]+/, ''), d = findDate(rest, set, today);
+      if (d && rest.indexOf(d.raw) > 12) d = null;
+      if (d) rest = rest.replace(d.raw, ' ');
+      if (!m && !k && !d) continue;
+      const t = rest.replace(/^[\s|:.,\-–()]+|[\s|:.,\-–(]+$/g, '').replace(/\s*\|\s*/g, ', ').replace(/\s+/g, ' ');
+      if (!/[A-Za-zא-ת]{2}/.test(t) || (KIND.slice(0, 5).some(x => x[1].test(t)) && t.length < 45)) continue;
+      const o = { t: t.slice(0, 140), n: m ? +m[2] : k ? +k[1] : 0, w: !!m && /שבוע|week/i.test(m[1]), d: d?.date || '' };
+      (k && !d ? nums : out).push(o);
+    }
+    // Bare numbers count as lessons only when they really run in order.
+    if (!out.some(o => o.n) && nums.length >= 4 && nums.every((o, i) => !i || o.n === nums[i - 1].n + 1)) out.push(...nums);
+    const dated = out.filter(o => o.d && !o.n);
+    return (dated.length && dated.length < 3 ? out.filter(o => o.n) : out).slice(0, 60);
+  }
+  const topicDate = (o, meet, set) => o.d || (o.w ? weekDue(meet[0] ? week(meet[0].d) : set.start, o.n) : meet[o.n - 1]?.d || weekDue(set.start, o.n));
+
+  // The same course often has a longer or shorter name in the syllabus and in the timetable.
+  function sameCourse(name, list) {
+    const q = x => squash(String(x).replace(/\d[\d\-]{3,}/g, '')), a = q(name), eq = list.filter(c => q(c.n) === a);
+    if (eq.length) return eq[0];
+    const near = list.filter(c => { const b = q(c.n); return Math.min(a.length, b.length) >= 5 && (a.includes(b) || b.includes(a)); });
+    return near.length === 1 ? near[0] : null;
+  }
+
   // Rebuilds PDF text lines from item positions, so numbers stay in place inside Hebrew lines.
   function pdfText(items) {
     const L = [], he = /[א-ת]/;
@@ -438,7 +690,7 @@ const Core = (() => {
           s: g.reverse().map((k, n) => (n && k.x - g[n - 1].x - g[n - 1].w > k.f * .12 ? ' ' : '') + k.s).join('') });
       }
       return out.map((o, i) => { const d = i ? gap(out[i - 1], o) : 0; return (d > o.f * 1.3 ? ' | ' : d > o.f * .12 ? ' ' : '') + o.s; }).join('');
-    }).join('\n');
+    }).map(t => /[א-ת]/.test(t) && t.includes(')') && t.indexOf(')') < (t.indexOf('(') + 1 || 1e9) - 1 && t.includes('(') ? t.replace(/[()]/g, c => c === '(' ? ')' : '(') : t).join('\n');
   }
   // Puts reversed Hebrew lines back in reading order, keeping numbers and Latin words as they were.
   const unreverse = s => s.split('\n').map(l => [...l].reverse().join('').replace(/[A-Za-z0-9][A-Za-z0-9.,:\/%@_-]*[A-Za-z0-9%]|[A-Za-z0-9]/g, w => [...w].reverse().join(''))).join('\n');
@@ -500,26 +752,53 @@ const Core = (() => {
   function ics(events, name) {
     const now = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
     const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Syllaboost//Semester plan//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + icsEsc(name)];
-    for (const e of events) L.push('BEGIN:VEVENT', `UID:${e.uid}@syllaboost`, 'DTSTAMP:' + now,
+    const utc = (d, hm) => { const x = day(d), [h, m] = hm.split(':').map(Number); x.setHours(h, m); return x.toISOString().replace(/[-:]|\.\d+/g, ''); };
+    for (const e of events) if (e.todo) L.push('BEGIN:VTODO', `UID:${e.uid}@syllaboost`, 'DTSTAMP:' + now, 'DUE;VALUE=DATE:' + e.date.replace(/-/g, ''), 'SUMMARY:' + icsEsc(e.title), 'DESCRIPTION:' + icsEsc(e.text || ''), 'STATUS:NEEDS-ACTION', 'END:VTODO');
+    else if (e.a) L.push('BEGIN:VEVENT', `UID:${e.uid}@syllaboost`, 'DTSTAMP:' + now, 'DTSTART:' + utc(e.date, e.a), 'DTEND:' + utc(e.date, e.b), 'SUMMARY:' + icsEsc(e.title), 'DESCRIPTION:' + icsEsc(e.text || ''), 'END:VEVENT');
+    else L.push('BEGIN:VEVENT', `UID:${e.uid}@syllaboost`, 'DTSTAMP:' + now,
       'DTSTART;VALUE=DATE:' + e.date.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + add(e.date, 1).replace(/-/g, ''),
       'SUMMARY:' + icsEsc(e.title), 'DESCRIPTION:' + icsEsc(e.text || ''), 'TRANSP:TRANSPARENT',
       ...(e.alarm ? ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(e.title), 'TRIGGER:-P1D', 'END:VALARM'] : []), 'END:VEVENT');
     return [...L, 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
   }
 
-  return { iso, valid, day, add, diff, week, TYPES, HOURS, LEAD, left, free, resting, holidays, alerts, plan, parse, findDate, unreverse, pdfText, csvRows, csvText, table, inSource, hasDay, reversedHebrew, weekDue, toTask, merge, ics };
+  // ---- Sharing: the timetable, topics and deadlines, without anything personal ----
+  function shareOut(S) {
+    const cs = Object.entries(S.courses).filter(([, c]) => !c.del), at = n => cs.findIndex(([, c]) => c.n === n), g = S.set;
+    return { app: 'syllaboost', v: 1, deg: g.deg, inst: g.inst, track: g.track, start: g.start, end: g.end, per: g.per,
+      ev: g.ev.filter(e => 'nc' in e).map(e => ({ n: e.n, a: e.a, b: e.b, nc: !!e.nc })), // events the person typed in stay private
+      c: cs.map(([, c]) => ({ n: c.n, tp: c.tp || [] })),
+      cls: g.cls.filter(x => at(x.n) >= 0).map(x => [at(x.n), x.d, x.a, x.b]), mt: g.mt.filter(x => at(x.n) >= 0).map(x => [at(x.n), x.d, x.a, x.b, x.s || '']),
+      t: Object.values(S.tasks).filter(t => !t.del && t.ok && valid(t.due)).map(t => [cs.findIndex(([id]) => id === t.k), t.n, t.type, t.due, t.p, t.h]).filter(t => t[0] >= 0) };
+  }
+  // A shared plan comes from someone else, so every field is checked. Returns null if it is not one.
+  function shareIn(o) {
+    if (!o || o.app !== 'syllaboost' || !Array.isArray(o.c)) return null;
+    const tx = (x, n) => typeof x === 'string' ? x.slice(0, n) : '', arr = (x, n) => Array.isArray(x) ? x.slice(0, n) : [], hm = x => /^([01]\d|2[0-3]):[0-5]\d$/.test(x), dt = x => valid(x) ? x : '';
+    const c = arr(o.c, 80).map(x => ({ n: tx(x?.n, 100), tp: arr(x?.tp, 60).filter(q => q && typeof q.t === 'string').map(q => ({ t: q.t.slice(0, 140), n: Number.isInteger(q.n) ? q.n : 0, w: !!q.w, d: dt(q.d) })) }));
+    const ok = i => Number.isInteger(i) && c[i]?.n;
+    return { deg: tx(o.deg, 80), inst: tx(o.inst, 80), track: tx(o.track, 80), start: dt(o.start), end: dt(o.end), c,
+      per: arr(o.per, 12).filter(p => p && valid(p.a) && valid(p.b)).map(p => ({ n: tx(p.n, 80), a: p.a, b: p.b })),
+      ev: arr(o.ev, 200).filter(e => e && valid(e.a) && valid(e.b) && e.n).map(e => ({ n: tx(e.n, 80), a: e.a, b: e.b, nc: !!e.nc })),
+      cls: arr(o.cls, 200).filter(x => Array.isArray(x) && ok(x[0]) && x[1] >= 0 && x[1] < 7 && Number.isInteger(x[1]) && hm(x[2]) && hm(x[3])).map(x => ({ n: c[x[0]].n, d: x[1], a: x[2], b: x[3] })),
+      mt: arr(o.mt, 3000).filter(x => Array.isArray(x) && ok(x[0]) && valid(x[1]) && hm(x[2]) && hm(x[3])).map(x => ({ n: c[x[0]].n, d: x[1], a: x[2], b: x[3], s: tx(x[4], 80) })),
+      t: arr(o.t, 500).filter(x => Array.isArray(x) && ok(x[0]) && x[1] && valid(x[3])).map(x => ({ n: tx(x[1], 160), course: c[x[0]].n, type: TYPES.includes(x[2]) ? x[2] : 'other', due: x[3], p: x[4] >= 0 && x[4] <= 100 && typeof x[4] === 'number' ? x[4] : null, h: x[5] > 0 && x[5] <= 500 ? +x[5] : 4 })) };
+  }
+
+  return { iso, valid, day, add, diff, week, TYPES, HOURS, LEAD, left, free, resting, holidays, alerts, plan, parse, findDate, unreverse, pdfText, csvRows, csvText, table, gridTable, posTable, listed, about, schedule, meetings, topics, topicDate, sameCourse, inSource, hasDay, reversedHebrew, weekDue, toTask, merge, ics, shareOut, shareIn };
 })();
 if (typeof module !== 'undefined') module.exports = Core;
 </script>
 <script>{
 const C=Core,$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const COL=['#8fbdb8','#e3b792','#b3aed6','#dfabb3','#aec795','#a3bddb','#dccb86','#c4b5a5'];
+const COL=['#8fbdb8','#e3b792','#b3aed6','#dfabb3','#aec795','#a3bddb','#dccb86','#c4b5a5','#9fd0dd','#d9b0d6','#c3c98a','#e6a596'];
 const today=()=>C.iso(new Date()),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const T={he:{logo:'סילבוסט',other:'English',
  types:{reading:'קריאה',exercise:'תרגיל',paper:'עבודה',presentation:'מצגת',quiz:'בוחן',exam:'מבחן',other:'אחר'},
  flags:{'':'',week:'בסילבוס כתוב רק מספר שבוע. התאריך חושב לתחילת אותו שבוע.',inferred:'היום בתאריך לא מופיע בציטוט. לבדוק מול הסילבוס.',nodate:'לא נמצא מועד. צריך להשלים אותו.',noquote:'הציטוט לא נמצא מילה במילה בסילבוס. לבדוק את המועד.',year:'השנה לא כתובה בסילבוס והושלמה אוטומטית.',order:'התאריך נקרא כיום ואז חודש. לבדוק שזה הסדר בסילבוס.',image:'נקרא מתמונה, ולכן אי אפשר לאמת את הציטוט אוטומטית.'},
  H:{rosh:'ראש השנה',kippur:'יום כיפור',sukkot:'סוכות',simchat:'שמחת תורה',holS:'חול המועד סוכות מתחיל',hanukkah:'חנוכה מתחיל',tevet10:'צום עשרה בטבת',tubishvat:'ט״ו בשבט',purim:'פורים',shushan:'שושן פורים',pesach:'פסח',holP:'חול המועד פסח מתחיל',pesach7:'שביעי של פסח',shoah:'יום השואה',memorial:'יום הזיכרון',indep:'יום העצמאות',lag:'ל״ג בעומר',jlm:'יום ירושלים',shavuot:'שבועות',av9:'תשעה באב',ramadan:'תחילת רמדאן',fitr:'עיד אל-פיטר',adha:'עיד אל-אדחא',xmas:'חג המולד',easter:'פסחא (מערבי)'},
- eveOf:n=>'ערב '+n,chartL:'שעות מתוכננות לפי שבוע',restDay:'יום מנוחה',aOn:(n,h)=>`${n}: המועד חל ב${h}. כדאי לבדוק עם המרצה ולסיים לפני כן.`,aOnR:n=>`${n}: המועד חל ביום מנוחה. כדאי לסיים לפני כן.`,aEve:(n,h)=>`${n}: המועד חל ב${h}. ייתכנו שעות הגשה או בחינה מקוצרות.`,aAfter:(n,d)=>`${n}: המועד מיד אחרי יום מנוחה. יום הלימוד האחרון לפניו הוא ${d}.`,aSame:(a,b)=>`שני מועדים באותו יום: ${a}, ${b}.`,aClose:(a,b,n)=>`${n===1?'יום אחד':n+' ימים'} בלבד בין ${a} לבין ${b}. כדאי להתחיל ללמוד לשני מוקדם.`,noAl:'אין התנגשויות או מועדים בעייתיים.',noHo:'אין חגים או אירועים בטווח התוכנית.',mNote:'חגים מוסלמיים עשויים לזוז ביום, לפי ראיית הירח.',endCl:'יום הלימודים האחרון',evBad:'תאריך הסיום מוקדם מתאריך ההתחלה.',
+ eveOf:n=>'ערב '+n,chartL:'שעות מתוכננות לפי שבוע',gcal:'ל-Google',shCopied:'קוד השיתוף הועתק. אפשר לשלוח אותו בהודעה או במייל.',shLinked:'הקישור הועתק.',shBad:'זה לא קוד או קובץ שיתוף תקין של סילבוסט. כדאי לבדוק שהועתק במלואו.',shNo:'עוד אין מה לשתף. קודם מוסיפים לוח או סילבוס.',shSum:(w,c,m,x)=>`${w?w+': ':''}${c} קורסים, ${m} שיעורים, ${x} מטלות ומבחנים. את המועדים אישר מי ששיתף, ולכן כדאי להשוות אותם לאתר הקורס.`,shDone:'השיתוף נוסף לתוכנית. עכשיו ממלאים את השעות הפנויות שלך.',schX:'18.10.2026 תחילת הסמסטר\nיום ראשון 10:00-12:00 שיטות מחקר\nיום שלישי 14:00-16:00 סטטיסטיקה\n6-10.12.2026 חופשת חנוכה\n22.1.2027 סיום הסמסטר\n3.2.2027 מבחן בסטטיסטיקה',once:'בתאריך מסוים',weekly:d=>'כל '+d,clsN:n=>`השיעורים בלוח (${n})`,mtN:(n,a,b,w)=>`${n===1?'שיעור אחד':n+' שיעורים'}, ${a===b?a:a+' – '+b}${w?', '+w:''}`,badT:'שעת הסיום צריכה להיות אחרי שעת ההתחלה.',ready:'הלוח מוכן',readyS:'עכשיו מוסיפים סילבוסים ומבחנים, ותוכנית הלמידה לכל יום נבנית לבד.',year:'כל התקופות',perL:'תקופה',kPer:'תקופה',kInst:'מקום הלימודים',kTrack:'מסלול',schNone:'לא נמצאו שיעורים או תאריכים. כדאי לכתוב כל שיעור או תאריך בשורה נפרדת, כמו בדוגמה.',schOk:n=>`נמצאו ${n} פריטים. כדאי לבדוק, לתקן שמות קורסים אם צריך, ולהוסיף לתוכנית.`,schAdd:'להוסיף את המסומנים לתוכנית',schDone:'הלוח נכנס לתוכנית. עכשיו אפשר לטעון סילבוסים, וכל אחד יחובר לקורס שלו לפי השם.',kStart:'תחילת הסמסטר',kEnd:'יום הלימודים האחרון',kBreak:'אין לימודים',kEv:'אירוע',use:'לכלול',
+ every:d=>d,wkN:n=>'שבוע '+n,exP2:'תקופת מבחנים',thW:'שבוע',thC:'שיעור ונושא',thD:'מה לעשות',noTop:'עוד אין נושאים. הם יופיעו אחרי טעינת הסילבוס של הקורס.',noCls:'עוד אין שעות שיעור. הן יופיעו אחרי הוספת לוח הסמסטר.',noStart:'כדי לראות את הסמסטר לפי שבועות צריך למלא את תחילת הסמסטר או לטעון לוח.',past:n=>`שבועות קודמים (${n})`,study:h=>`ללמוד: ${h} שע׳`,topN:n=>` נקראו ${n} נושאי שיעור.`,tabsL:'בחירת קורס',restDay:'יום מנוחה',aOn:(n,h)=>`${n}: המועד חל ב${h}. כדאי לבדוק עם המרצה ולסיים לפני כן.`,aOnR:n=>`${n}: המועד חל ביום מנוחה. כדאי לסיים לפני כן.`,aEve:(n,h)=>`${n}: המועד חל ב${h}. ייתכנו שעות הגשה או בחינה מקוצרות.`,aAfter:(n,d)=>`${n}: המועד מיד אחרי יום מנוחה. יום הלימוד האחרון לפניו הוא ${d}.`,aSame:(a,b)=>`שני מועדים באותו יום: ${a}, ${b}.`,aClose:(a,b,n)=>`${n===1?'יום אחד':n+' ימים'} בלבד בין ${a} לבין ${b}. כדאי להתחיל ללמוד לשני מוקדם.`,noAl:'אין התנגשויות או מועדים בעייתיים.',more:n=>`עוד ${n} בהמשך`,noHo:'אין חגים או אירועים בטווח התוכנית.',mNote:'חגים מוסלמיים עשויים לזוז ביום, לפי ראיית הירח.',endCl:'יום הלימודים האחרון',evBad:'תאריך הסיום מוקדם מתאריך ההתחלה.',
  libF:'הרכיב שקורא קבצים לא נטען. כדאי לבדוק את החיבור לאינטרנט ולנסות שוב, או להדביק את הטקסט.',lock:f=>`הקובץ ${f} נעול בסיסמה. אפשר לשמור עותק בלי סיסמה או להדביק את הטקסט.`,big:f=>`הקובץ ${f} גדול מדי. הגודל המרבי הוא 25MB.`,noSave:'שימו לב: הדפדפן חוסם שמירה, והתוכנית תימחק כשהדף ייסגר. כדאי להוריד קובץ יומן או להעתיק כרשימה.',dbF:'השמירה בחשבון לא הצליחה. התוכנית שמורה בדפדפן הזה בלבד.',broken:'התוכנית השמורה לא נקראה כמו שצריך, ולכן נפתחה תוכנית חדשה. עותק של הנתונים הישנים נשמר בדפדפן.',noCal:'הדפדפן הזה לא תומך בלוח העברי או המוסלמי, ולכן חלק מהחגים לא מוצגים.',
  fit:(h,d)=>`הכול נכנס: ${h} שעות עבודה עד ${d}`,miss:h=>`חסרות ${h} שעות כדי להספיק הכול`,peak:(a,h,c)=>`השבוע העמוס ביותר: ${a}, עם ${h} שעות מתוך ${c} פנויות.`,gap:(n,h,d)=>`${n}: חסרות ${h} שעות לפני ${d}. אפשר להוסיף שעות פנויות או לעדכן את הערכת השעות.`,
  empty:'הסמסטר שלך מתחיל כאן',emptyS:'ממלאים ימי לימודים ושעות פנויות, מוסיפים סילבוסים ומבחנים, ומקבלים תוכנית לכל יום.',
@@ -535,17 +814,21 @@ const T={he:{logo:'סילבוסט',other:'English',
 en:{logo:'Syllaboost',other:'עברית',
  demo:'This is an example: the courses and dates are made up. It disappears when you enter your details or a syllabus.',clear:'Start an empty semester',
  addH:'Add a syllabus',addP:'Hebrew, English or mixed. The tool finds assignments, quizzes, exams, dates and weights, and nothing enters your plan until you approve it.',pick:'Choose files or drop them here',kinds:'PDF, Word, Excel, CSV or text. One syllabus per course, or a table with several courses.',pasteS:'Or paste text',pasteP:'Paste the syllabus text here',read:'Read this text',stop:'Stop',
- start:'Semester start',end:'Last day of classes',exh:'Study hours per day in the exam period',by:'Built by',tel:'Phone:',skip:'Skip to the weekly plan',acc:'Accessibility',aSize:'Text size',aHc:'High contrast',aSp:'Wider text spacing',aText:'The whole page works from the keyboard: Tab to move, Enter or Space to activate. What the chart shows also appears as text in the weekly plan. These settings are saved in this browser.',chartL:'Planned hours by week',alH:'Worth knowing',hoH:'Upcoming holidays and events',restH:'Shabbat, holidays and days off',rest:'Weekly rest',rSat:'Shabbat observant: no study on Saturday',rWe:'Whole weekend: no Friday or Saturday',rNo:'No exclusion, use the hours I entered',hol:'No study on holidays, half the hours on a holiday eve',hsL:'Holidays to show:',hj:'Jewish holidays and Israeli memorial days',hm:'Muslim holidays',hc:'Christian holidays',evH:'Personal events',evP:'Reserve duty, a wedding, a trip, course registration or any other important date.',evN:'Event name',evA:'From',evB:'Until (optional)',evO:'No study on these days',evAdd:'Add event',
+ start:'Semester start',end:'Last day of classes',exh:'Study hours per day in the exam period',by:'Built by',tel:'Phone:',schH:'Semester timetable',schP:'Three ways: load a file, paste a table or a list, or add classes by hand. The tool finds courses, days, hours, dates and breaks.',deg:'Degree',inst:'Place of study',track:'Track, year or class',manH:'Add a class by hand',manW:'When',manD:'Date of the class',manA:'From',manB:'To',manAdd:'Add class',schL:'Semester timetable list',schGo:'Read the timetable',schFile:'Load a timetable file',semH:'The semester by course',semP:'Classes from the timetable, topics and tasks from the syllabus, and planned study hours, week by week.',
+ impH:'How to add it to your calendar',imp1:'Download the calendar file with the button above.',imp2:'Open the import page of your calendar and sign in there:',impO:'Personal Outlook',impW:'Work or school Outlook',imp3:'Choose the file syllaboost.ics there and confirm. For Google, do this on a computer, and the events will also appear on your phone.',imp4:'On iPhone, iPad and Mac, open the downloaded file and Apple Calendar offers to add the events. Syllaboost does not connect to your account and cannot see your calendar.',gcal:'Add to Google',calW:'What to put in the calendar',calC:'Classes, as events at their hours',calD:'Deadlines and exams, with a reminder',calS:'Study tasks for each day',calA:'How to add study tasks',calE:'As an all-day item: Google, Outlook, Apple',calT:'As a task to tick off: calendars that import tasks, such as Thunderbird',shH:'Share with others',shP:'Classmates get the class timetable, topics, tasks and dates, and add their own free hours. Your name, free hours, personal events and progress are not sent.',shC:'Copy share code',shL:'Copy link',shF:'Download share file',shIn:'I received a shared plan',shT:'Paste the code here',shGo:'Open the shared plan',shFb:'Load a share file',shOk:'Add to my plan',shCopied:'The share code was copied. Send it by message or email.',shLinked:'The link was copied.',shBad:'This is not a valid Syllaboost share code or file. Check that all of it was copied.',shNo:'There is nothing to share yet. Add a timetable or a syllabus first.',shSum:(w,c,m,x)=>`${w?w+': ':''}${c} courses, ${m} classes, ${x} tasks and exams. The dates were approved by whoever shared the plan, so compare them with the course site.`,shDone:'The shared plan was added. Next, fill in your own free hours.',
+ schX:'18.10.2026 Start of semester\nSunday 10:00-12:00 Research Methods\nTuesday 14:00-16:00 Statistics\n6-10.12.2026 Hanukkah break\n22.1.2027 End of semester\n3.2.2027 Exam Statistics',once:'On one date',weekly:d=>'Every '+d,clsN:n=>`Classes in the timetable (${n})`,mtN:(n,a,b,w)=>`${n} ${n===1?'class':'classes'}, ${a===b?a:a+' – '+b}${w?', '+w:''}`,badT:'The end time must be after the start time.',ready:'The timetable is ready',readyS:'Next, add syllabi and exams, and the study plan for each day is built.',year:'All periods',perL:'Period',kPer:'Period',kInst:'Place of study',kTrack:'Track',schNone:'No classes or dates were found. Put each class or date on its own line, like the example.',schOk:n=>`Found ${n} items. Check them, fix course names if needed, and add them to the plan.`,schAdd:'Add the selected items to the plan',schDone:'The timetable is in the plan. Next, load the syllabi, and each one is matched to its course by name.',kStart:'Semester start',kEnd:'Last day of classes',kBreak:'No classes',kEv:'Event',use:'Include',
+ every:d=>d+'s',wkN:n=>'Week '+n,exP2:'Exam period',thW:'Week',thC:'Class and topic',thD:'To do',noTop:'No topics yet. Load the syllabus for this course to see them here.',noCls:'No class times yet. Add the semester timetable to see them here.',noStart:'Fill in the semester start or load a timetable to see the semester week by week.',past:n=>`Earlier weeks (${n})`,study:h=>`Study: ${h} h`,topN:n=>` ${n} lesson topics were read.`,tabsL:'Choose a course',perT:'Period',
+ skip:'Skip to the weekly plan',acc:'Accessibility',aSize:'Text size',aHc:'High contrast',aSp:'Wider text spacing',aText:'The whole page works from the keyboard: Tab to move, Enter or Space to activate. What the chart shows also appears as text in the weekly plan. These settings are saved in this browser.',chartL:'Planned hours by week',alH:'Worth knowing',hoH:'Upcoming holidays and events',restH:'Shabbat, holidays and days off',rest:'Weekly rest',rSat:'Shabbat observant: no study on Saturday',rWe:'Whole weekend: no Friday or Saturday',rNo:'No exclusion, use the hours I entered',hol:'No study on holidays, half the hours on a holiday eve',hsL:'Holidays to show:',hj:'Jewish holidays and Israeli memorial days',hm:'Muslim holidays',hc:'Christian holidays',evH:'Personal events',evP:'Reserve duty, a wedding, a trip, course registration or any other important date.',evN:'Event name',evA:'From',evB:'Until (optional)',evO:'No study on these days',evAdd:'Add event',
  reads:'Include weekly readings too',myName:'First name',meH:'My details',meP:'Your class days and free hours decide when each thing gets done.',wdH:'Class days and free hours for self-study',
  ai:'Use Claude to help read',aiP:'Optional. Helps with a scanned file, a photo or a loosely written syllabus. The file is sent to Claude and counts toward your usage.',exH:'Exams and quizzes',exP:'Add them from the exam timetable. Each one goes straight into the plan.',course0:'Course',type0:'Type',due0:'Date',hrs0:'Preparation hours',exAdd:'Add to the plan',
  key:'Dashed box: free hours that week. Color: planned hours. Press a week to open it below.',prev:'Previous week',next:'Next week',
- revH:'Waiting for your approval',revP:'Compare each date with the quote from the syllabus. Only approved items reach the chart and the calendar.',planH:'Your plan',new:'Add a task by hand',filter:'Course',showDone:'Show completed tasks',csH:'Courses',
- outH:'Move it to a calendar or Excel',outP:'One file for Google Calendar, Outlook and Apple Calendar, with a reminder the day before each deadline. The Excel file has a sheet of tasks and a sheet with the daily plan.',starts:'Also add each day\'s study sessions. If the plan changes, delete the old ones from your calendar',xlsx:'Download Excel',csv:'Download CSV',ics:'Download calendar file',copy:'Copy as a list',
+ revH:'Waiting for your approval',revP:'Compare each date with the quote from the syllabus. Only approved items reach the chart and the calendar.',planH:'All tasks',new:'Add a task by hand',filter:'Course',showDone:'Show completed tasks',csH:'Courses',
+ outH:'Move it to a calendar or Excel',outP:'One file for Google Calendar, Outlook and Apple Calendar. Import it into a new, separate calendar: when the plan changes, delete that calendar and import again. You can also share that calendar with others. The Excel file has a sheet of tasks and a sheet with the daily plan.',starts:'Also add each day\'s study sessions. If the plan changes, delete the old ones from your calendar',xlsx:'Download Excel',csv:'Download CSV',ics:'Download calendar file',copy:'Copy as a list',
  howH:'How the plan is built',howP:'Each kind of task begins with an estimate of hours that you can change. Tasks go in deadline order into the freest days before each date: up to 5 weeks before a paper, 24 days before an exam and 8 days before a quiz or exercise. If there is no room, work starts earlier, and whatever still does not fit is shown as missing hours. The plan updates every day from what you mark as done. The course site always has the binding date.',
  types:{reading:'Reading',exercise:'Exercise',paper:'Paper',presentation:'Presentation',quiz:'Quiz',exam:'Exam',other:'Other'},
  flags:{'':'',week:'The syllabus gives only a week number. The date is the start of that week.',inferred:'The day of this date is not in the quote. Check the syllabus.',nodate:'No date found. Please fill it in.',noquote:'The quote was not found word for word in the syllabus. Check the date.',year:'The syllabus gives no year, so it was filled in.',order:'The date was read as day then month. Check that the syllabus uses that order.',image:'Read from an image, so the quote cannot be checked automatically.'},
  H:{rosh:'Rosh Hashanah',kippur:'Yom Kippur',sukkot:'Sukkot',simchat:'Simchat Torah',holS:'Chol Hamoed Sukkot begins',hanukkah:'Hanukkah begins',tevet10:'Fast of Tevet 10',tubishvat:'Tu BiShvat',purim:'Purim',shushan:'Shushan Purim',pesach:'Passover',holP:'Chol Hamoed Passover begins',pesach7:'Seventh day of Passover',shoah:'Holocaust Remembrance Day',memorial:'Memorial Day',indep:'Independence Day',lag:'Lag BaOmer',jlm:'Jerusalem Day',shavuot:'Shavuot',av9:'Tisha B\'Av',ramadan:'Ramadan begins',fitr:'Eid al-Fitr',adha:'Eid al-Adha',xmas:'Christmas',easter:'Easter (Western)'},
- eveOf:n=>n+' eve',restDay:'Rest day',aOn:(n,h)=>`${n}: the date falls on ${h}. Check with the lecturer and finish before it.`,aOnR:n=>`${n}: the date falls on a rest day. Plan to finish before it.`,aEve:(n,h)=>`${n}: the date falls on ${h}. Submission or exam hours may be shorter.`,aAfter:(n,d)=>`${n}: the date comes right after a rest day. The last study day before it is ${d}.`,aSame:(a,b)=>`Two dates on the same day: ${a}, ${b}.`,aClose:(a,b,n)=>`Only ${n} ${n===1?'day':'days'} between ${a} and ${b}. Start studying for the second one early.`,noAl:'No clashes or problem dates.',noHo:'No holidays or events within the plan.',mNote:'Muslim holidays may move by a day, depending on the moon sighting.',endCl:'Last day of classes',evBad:'The end date is before the start date.',
+ eveOf:n=>n+' eve',restDay:'Rest day',aOn:(n,h)=>`${n}: the date falls on ${h}. Check with the lecturer and finish before it.`,aOnR:n=>`${n}: the date falls on a rest day. Plan to finish before it.`,aEve:(n,h)=>`${n}: the date falls on ${h}. Submission or exam hours may be shorter.`,aAfter:(n,d)=>`${n}: the date comes right after a rest day. The last study day before it is ${d}.`,aSame:(a,b)=>`Two dates on the same day: ${a}, ${b}.`,aClose:(a,b,n)=>`Only ${n} ${n===1?'day':'days'} between ${a} and ${b}. Start studying for the second one early.`,noAl:'No clashes or problem dates.',more:n=>`${n} more later`,noHo:'No holidays or events within the plan.',mNote:'Muslim holidays may move by a day, depending on the moon sighting.',endCl:'Last day of classes',evBad:'The end date is before the start date.',
  libF:'The file reader did not load. Check your internet connection and try again, or paste the text.',lock:f=>`${f} is locked with a password. Save a copy without one, or paste the text.`,big:f=>`${f} is too large. The limit is 25MB.`,noSave:'Your browser blocks saving, so the plan will be lost when the page closes. Download the calendar file or copy the list.',dbF:'Saving to your account failed. The plan is saved in this browser only.',broken:'The saved plan could not be read, so a new one was opened. A copy of the old data was kept in the browser.',noCal:'This browser does not support the Hebrew or Islamic calendar, so some holidays are not shown.',
  fit:(h,d)=>`Everything fits: ${h} hours of work until ${d}`,miss:h=>`You are ${h} hours short of finishing everything`,peak:(a,h,c)=>`Your heaviest week: ${a}, with ${h} of ${c} free hours used.`,gap:(n,h,d)=>`${n}: ${h} hours missing before ${d}. Add free hours or change the hours estimate.`,
  empty:'Your semester starts here',emptyS:'Fill in class days and free hours, add syllabi and exams, and get a plan for every day.',
@@ -560,15 +843,17 @@ en:{logo:'Syllaboost',other:'עברית',
  sLocal:'Your plan is saved in this browser only.',sDb:'Your plan is saved to your account and is private to you.',pasted:'the pasted text',thisWeek:'This week'}};
 document.querySelectorAll('[data-t]').forEach(e=>T.he[e.dataset.t]=e.textContent);T.he.pasteP=$('paste').placeholder;
 
-let lang='he',t=T.he,demo=true,sel=C.week(today()),plan=null,edit=null,ctl=null,store=null,inDb=false,noStore=false,dbFail=false,broken=false,timer,tt;
-const blank=()=>({courses:{},tasks:{},set:{u:0,name:'',start:'',end:'',exh:5,rest:'sat',hol:true,hs:{j:true,m:false,c:false},ev:[],days:[1,0,1,1,0,0,0].map((c,i)=>({c:!!c,h:[1.5,3.5,1.5,1.5,3.5,2,0][i]}))}});
+let lang='he',t=T.he,demo=true,sel=C.week(today()),plan=null,edit=null,ctl=null,store=null,inDb=false,noStore=false,dbFail=false,broken=false,pv=null,tab=null,perSel=null,calHol={},timer,tt;
+const blank=()=>({courses:{},tasks:{},set:{u:0,name:'',deg:'',inst:'',track:'',start:'',end:'',exh:5,rest:'sat',hol:true,hs:{j:true,m:false,c:false},ev:[],cls:[],mt:[],per:[],days:[1,0,1,1,0,0,0].map((c,i)=>({c:!!c,h:[1.5,3.5,1.5,1.5,3.5,2,0][i]}))}});
 let S=blank();
 try{lang=localStorage.syllaboostLang||(/^(he|iw)/.test(navigator.language)?'he':/^en/.test(navigator.language)?'en':'he');const j=JSON.parse(localStorage.syllaboost||'null');if(j?.tasks){S=C.merge(blank(),j);S.set={...blank().set,...S.set};demo=false}}catch(e){if(e instanceof SyntaxError)try{localStorage.syllaboostOld=localStorage.syllaboost;localStorage.removeItem('syllaboost');broken=true}catch{}else noStore=true}
 
 function demoState(){
  const s=blank(),h=lang==='he',b=C.week(today());
  const cs=h?['שיטות מחקר','סטטיסטיקה א׳','מדיניות חברתית','אנגלית אקדמית']:['Research Methods','Statistics 1','Social Policy','Academic English'];
- cs.forEach((n,i)=>s.courses['c'+i]={u:1,n,c:i});
+ const TP=h?[['ניסוח שאלת מחקר','דגימה','בניית שאלון','מהימנות ותוקף','חזרה'],['רווחי סמך','מבחן t','ניתוח שונות','רגרסיה','חזרה'],['מדינת הרווחה','ביטחון סוציאלי','מדיניות דיור','בריאות ורווחה','סיכום'],['Reading critically','Summary writing','Argument structure','Presentations','Review']]:[['Research questions','Sampling','Building a survey','Reliability and validity','Review'],['Confidence intervals','The t test','Analysis of variance','Regression','Review'],['The welfare state','Social security','Housing policy','Health and welfare','Summary'],['Reading critically','Summary writing','Argument structure','Presentations','Review']];
+ s.cls=[[0,0,'10:00','12:00'],[1,2,'14:00','16:00'],[2,3,'12:00','14:00'],[3,2,'10:00','12:00']].map(x=>({id:'k'+x[0],n:cs[x[0]],d:x[1],a:x[2],b:x[3]}));
+ cs.forEach((n,i)=>s.courses['c'+i]={u:1,n,c:i,tp:TP[i].map((x,j)=>({t:x,n:11+j,w:true,d:''}))});
  const R=[[0,'שאלון עמדות','Survey draft','exercise',9,10,6],[1,'תרגיל 3','Problem set 3','exercise',11,5,5],[3,'הצגה בכיתה','Class talk','presentation',18,15,10],[2,'נייר עמדה','Position paper','paper',30,30,24],[1,'תרגיל 4','Problem set 4','exercise',25,5,5],[0,'הצעת מחקר','Research proposal','paper',39,40,28],[3,'חיבור מסכם','Final essay','paper',46,35,14],[1,'מבחן מסכם','Final exam','exam',51,90,30],[2,'מבחן בית','Take-home exam','exam',60,70,22],[0,'מבחן מסכם','Final exam','exam',70,50,22]];
  R.forEach((r,i)=>s.tasks['t'+i]={u:1,k:'c'+r[0],n:h?r[1]:r[2],type:r[3],due:C.add(b,r[4]),p:r[5],h:r[6],ok:true,done:false,q:'',flag:'',wk:0});
  const d=C.add(b,35),x=C.day(d);
@@ -601,62 +886,94 @@ function form(x,isNew){const cs=live(S.courses);
  <label>${t.hours}<input name="h" id="f-h" type="number" min="0.5" max="500" step="0.5" required value="${esc(x.h)}"></label>
  <div class="row wide"><button class="main">${!isNew&&!x.ok?t.saveOk:t.save}</button><button type="button" data-a="cancel">${t.cancel}</button></div></form>`}
 const quote=x=>x.q?`<blockquote dir="auto"><span>${esc(x.q)}</span></blockquote>`:'';
+const gl=x=>'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:`${x.n} (${S.courses[x.k].n})`,dates:x.due.replace(/-/g,'')+'/'+C.add(x.due,1).replace(/-/g,'')});
 const btn=(a,x,c='')=>`<button class="${c}" data-a="${a}" data-id="${esc(x.id)}" aria-label="${esc(t[a]+': '+x.n)}">${t[a]}</button>`;
 const meta=x=>`<div class="meta small">${chip(S.courses[x.k])}<span>${t.types[x.type]}</span>${x.p!=null?`<span>${t.ofGrade(rnd(x.p))}</span>`:''}<span>${C.left(x)<x.h?t.leftH(rnd(C.left(x)),rnd(x.h)):rnd(x.h)+' '+t.hr}</span></div>`;
 
 function draw(){
- if(demo)S={...demoState(),set:{...S.set}};
- const set=demo?{...S.set,end:S.set.end||C.add(C.week(today()),33)}:{...S.set},now=today(),nm=h=>h.kind==='eve'?t.eveOf(t.H[h.id]):t.H[h.id],all=live(S.tasks).filter(x=>S.courses[x.k]&&!S.courses[x.k].del),by=(a,b)=>(a.due||'9')<(b.due||'9')?-1:1;
- const far=all.reduce((a,x)=>x.ok&&x.due>a?x.due:a,C.add(now,60)),lim=far>C.add(now,400)?C.add(now,400):far;let hol=[],noCal=false;
- for(const k of['j','m','c'])if(set.hs[k])try{hol.push(...C.holidays(now,lim,{[k]:true}))}catch{noCal=true}
+ let dcls=[];if(demo){const x=demoState();dcls=x.cls;S={courses:x.courses,tasks:x.tasks,set:{...S.set}}}
+ const set=demo?{...S.set,cls:dcls,start:C.add(C.week(today()),-70),end:C.add(C.week(today()),33)}:{...S.set},now=today(),nm=h=>h.kind==='eve'?t.eveOf(t.H[h.id]):t.H[h.id],all=live(S.tasks).filter(x=>S.courses[x.k]&&!S.courses[x.k].del),by=(a,b)=>(a.due||'9')<(b.due||'9')?-1:1;
+ const far=all.reduce((a,x)=>x.ok&&x.due>a?x.due:a,C.valid(set.end)&&set.end>C.add(now,60)?set.end:C.add(now,60)),lim=far>C.add(now,400)?C.add(now,400):far;let hol=[],noCal=false;
+ for(const k of['j','m','c'])if(set.hs[k])try{hol.push(...C.holidays(C.valid(set.start)&&set.start<now&&C.diff(set.start,now)<250?set.start:now,lim,{[k]:true}))}catch{noCal=true}
  hol.sort((a,b)=>a.d<b.d?-1:1);const off={};
  if(set.hol)for(const h of hol){if(h.kind==='rest')off[h.d]='full';else if(h.kind==='eve')off[h.d]??='half'}
  for(const e of set.ev)if(e.off)for(let d=e.a,i=0;d<=e.b&&i<200;d=C.add(d,1),i++)off[d]='full';
  set.off=off;
- plan=C.plan(all,set,now);const W=plan.weeks,on=plan.total>0||Object.keys(plan.short).length>0;
+ set.until=(set.mt.length||set.cls.length)&&C.valid(set.end)?set.end:'';plan=C.plan(all,set,now);const WA=plan.weeks,W=WA.filter(w=>w.w<=plan.end),work=plan.total>0||Object.keys(plan.short).length>0,on=work||set.mt.length>0||set.cls.length>0;
  $('demo').hidden=!demo;
  const top=W.reduce((a,b)=>b.h>(a?.h??-1)?b:a,null),range=w=>new Intl.DateTimeFormat(loc(),{day:'numeric',month:'long'}).formatRange(C.day(w),C.day(C.add(w,6)));
  const miss=Object.values(plan.short).reduce((a,h)=>a+h,0),hi=S.set.name&&!demo?S.set.name+', ':'';
- $('find').textContent=hi+(!on?t.empty:miss?t.miss(rnd(miss)):t.fit(rnd(plan.total),fmt(plan.end,{day:'numeric',month:'long'})));
- $('sub').textContent=on?t.peak(range(top.w),rnd(top.h),rnd(top.cap)):t.emptyS;
- $('chart').hidden=$('axis').hidden=$('key').hidden=$('week').hidden=!on;
+ $('find').textContent=hi+(!work?(on?t.ready:t.empty):miss?t.miss(rnd(miss)):t.fit(rnd(plan.total),fmt(plan.end,{day:'numeric',month:'long'})));
+ $('sub').textContent=work?t.peak(range(top.w),rnd(top.h),rnd(top.cap)):on?t.readyS:t.emptyS;$('who').textContent=[S.set.deg,S.set.track,S.set.inst].filter(Boolean).join(' · ');
+ $('chart').hidden=$('axis').hidden=$('key').hidden=!work;$('week').hidden=!on;
  $('heads').hidden=!on;
  const AL=C.alerts(all,set,hol,now),K={on:a=>a.h?t.aOn(a.t.n,nm(a.h)):t.aOnR(a.t.n),eve:a=>t.aEve(a.t.n,nm(a.h)),after:a=>t.aAfter(a.t.n,fmt(a.last,{weekday:'long',day:'numeric',month:'long'})),same:a=>t.aSame(a.o.n,a.t.n),close:a=>t.aClose(a.o.n,a.t.n,a.n)};
  $('al').innerHTML=AL.map(a=>`<li><b>${fmt(a.d)}</b><span dir="auto">${esc(K[a.k](a))}</span></li>`).join('')||`<li>${t.noAl}</li>`;
- const HO=[...hol.filter((h,i)=>!hol.some((g,j)=>j<i&&g.id===h.id&&g.kind===h.kind&&C.diff(g.d,h.d)<9)).map(h=>({d:h.d,n:nm(h)})),...set.ev.filter(e=>e.b>=now).map(e=>({d:e.a,b:e.b,n:e.n})),...(C.valid(set.end)&&set.end>=now?[{d:set.end,n:t.endCl}]:[])].sort((a,b)=>a.d<b.d?-1:1);
- $('ho').innerHTML=(HO.map(h=>`<li><span dir="auto">${esc(h.n)}</span><span class="mute">${fmt(h.d)}${h.b&&h.b!==h.d?' – '+fmt(h.b):''}</span></li>`).join('')||`<li>${t.noHo}</li>`)+(set.hs.m?`<li class="small mute">${t.mNote}</li>`:'')+(noCal?`<li class="warn">${t.noCal}</li>`:'');
+ calHol={};for(const h of hol)if(h.kind==='rest')calHol[h.d]=1;
+ const closed=d=>hol.some(h=>h.d===d&&h.kind==='rest')||set.ev.some(e=>(e.off||e.nc)&&e.a<=d&&e.b>=d);
+ const HO=[...hol.filter(h=>h.d>=now).filter((h,i,A)=>!A.some((g,j)=>j<i&&g.id===h.id&&g.kind===h.kind&&C.diff(g.d,h.d)<9)).map(h=>({d:h.d,n:nm(h)})),...set.ev.filter(e=>e.b>=now&&!hol.some(h=>nm(h)===e.n&&h.d>=e.a&&h.d<=e.b)).map(e=>({d:e.a,b:e.b,n:e.n})),...(C.valid(set.end)&&set.end>=now?[{d:set.end,n:t.endCl}]:[])].sort((a,b)=>a.d<b.d?-1:1);
+ const hoR=HO.map(h=>`<li><span dir="auto">${esc(h.n)}</span><span class="mute">${fmt(h.d)}${h.b&&h.b!==h.d?' – '+fmt(h.b):''}</span></li>`);
+ $('ho').innerHTML=(hoR.slice(0,6).join('')+(hoR.length>6?`<li style="display:block;padding-block:2px"><details><summary>${t.more(hoR.length-6)}</summary><ul>${hoR.slice(6).join('')}</ul></details></li>`:'')||`<li>${t.noHo}</li>`)+(set.hs.m?`<li class="small mute">${t.mNote}</li>`:'')+(noCal?`<li class="warn">${t.noCal}</li>`:'');
  $('evs').innerHTML=S.set.ev.map(e=>`<div class="item row sp" style="padding-block:6px"><span dir="auto">${esc(e.n)}, ${fmt(e.a)}${e.b!==e.a?' – '+fmt(e.b):''}</span><button class="quiet" data-de="${esc(e.id)}" aria-label="${esc(t.del+': '+e.n)}">${t.del}</button></div>`).join('');
  $('gaps').hidden=!miss;$('gaps').innerHTML=Object.entries(plan.short).map(([id,h])=>`<li>${esc(t.gap(S.tasks[id].n,rnd(h),fmt(S.tasks[id].due)))}</li>`).join('');
- if(on){const max=Math.max(...W.map(w=>w.cap),1),step=Math.ceil(W.length/(innerWidth<600?5:9));if(!W.some(w=>w.w===sel))sel=W[0].w;
+ const cs0=live(S.courses);
+ if(on){const max=Math.max(...W.map(w=>w.cap),1),step=Math.ceil(W.length/(innerWidth<600?5:9));if(!WA.some(w=>w.w===sel))sel=WA[0].w;
   $('chart').innerHTML=W.map(w=>`<button data-w="${w.w}" aria-pressed="${w.w===sel}" aria-label="${esc(t.wk(range(w.w),rnd(w.h),rnd(w.cap)))}"><u style="height:${w.cap/max*248}px"></u>${w.parts.map(p=>`<i style="height:${p.h/max*248}px;background:${col(S.courses[S.tasks[p.id].k])}"></i>`).join('')}</button>`).join('');
   $('axis').innerHTML=W.map((w,i)=>`<span class="${i?'':'now'}">${i%step?'':fmt(w.w,{day:'numeric',month:'numeric'})}</span>`).join('');
-  const i=W.findIndex(w=>w.w===sel),w=W[i];$('prev').disabled=!i;$('next').disabled=i===W.length-1;
+  const i=WA.findIndex(w=>w.w===sel),w=WA[i],DM=cs0.flatMap(c=>C.meetings(set,c.n,closed).map(m=>({...m,n:c.n}))),tt2=set.mt.length||set.cls.length;$('prev').disabled=!i;$('next').disabled=i===WA.length-1;
   $('week-h').textContent=t.wkT(range(w.w));$('wkP').textContent=t.wkS(rnd(w.h),rnd(w.cap));
-  $('days').innerHTML=[0,1,2,3,4,5,6].map(i=>C.add(w.w,i)).filter(d=>d>=now).map(d=>{const L=plan.days[d]||[],D=all.filter(x=>x.ok&&!x.done&&x.due===d),lg=d===now?all.reduce((a,x)=>a+(x.log?.[d]||0),0):0,post=set.end&&d>set.end;
-   return `<div class="${d===now?'today':''}"><strong>${d===now?t.today:fmt(d,{weekday:'long'})}</strong><span class="small mute">${fmt(d)}${post?', '+t.exDay:set.days[C.day(d).getDay()].c?', '+t.classDay:''}</span>${[...hol.filter(h=>h.d===d).map(nm),...set.ev.filter(e=>e.a<=d&&e.b>=d).map(e=>e.n)].map(n=>`<div class="s" style="color:var(--act)" dir="auto">${esc(n)}</div>`).join('')}${D.map(x=>`<div class="s warn" dir="auto">${esc(t.dueOn(x.n))}</div>`).join('')}${L.map(x=>`<div class="s">${chip(S.courses[S.tasks[x.id].k])}<bdi>${esc(S.tasks[x.id].n)}</bdi>, ${rnd(x.h)} ${t.hr}${d===now?`<br><button data-a="did" data-id="${esc(x.id)}" data-h="${x.h}" aria-label="${esc(t.did+': '+S.tasks[x.id].n)}">${t.did}</button>`:''}</div>`).join('')}${lg?`<div class="s">${t.didT(rnd(lg))}</div>`:''}${L.length||D.length||lg?'':`<div class="s mute">${C.resting(set,C.day(d).getDay())||off[d]==='full'?t.restDay:t.nothing}</div>`}</div>`}).join('')}
+  $('days').innerHTML=[0,1,2,3,4,5,6].map(i=>C.add(w.w,i)).filter(d=>d>=now).map(d=>{const L=plan.days[d]||[],D=all.filter(x=>x.ok&&!x.done&&x.due===d),lg=d===now?all.reduce((a,x)=>a+(x.log?.[d]||0),0):0,post=set.end&&d>set.end,M=DM.filter(m=>m.d===d).sort((a,b)=>a.a<b.a?-1:1);
+   return `<div class="${d===now?'today':''}"><strong>${d===now?t.today:fmt(d,{weekday:'long'})}</strong><span class="small mute">${fmt(d)}${post?', '+t.exDay:(tt2?M.length:set.days[C.day(d).getDay()].c)?', '+t.classDay:''}</span>${[...hol.filter(h=>h.d===d).map(nm),...set.ev.filter(e=>e.a<=d&&e.b>=d).map(e=>e.n)].filter((v,i,A)=>A.indexOf(v)===i).map(n=>`<div class="s" style="color:var(--act)" dir="auto">${esc(n)}</div>`).join('')}${M.map(c=>`<div class="s small mute"><bdi dir="ltr">${esc(c.a)}–${esc(c.b)}</bdi> <bdi>${esc(c.n)}</bdi>${c.s?`, ${esc(c.s)}`:''}</div>`).join('')}${D.map(x=>`<div class="s warn" dir="auto">${esc(t.dueOn(x.n))}</div>`).join('')}${L.map(x=>`<div class="s">${chip(S.courses[S.tasks[x.id].k])}<bdi>${esc(S.tasks[x.id].n)}</bdi>, ${rnd(x.h)} ${t.hr}${d===now?`<br><button data-a="did" data-id="${esc(x.id)}" data-h="${x.h}" aria-label="${esc(t.did+': '+S.tasks[x.id].n)}">${t.did}</button>`:''}</div>`).join('')}${lg?`<div class="s">${t.didT(rnd(lg))}</div>`:''}${L.length||D.length||lg||M.length?'':`<div class="s mute">${C.resting(set,C.day(d).getDay())||off[d]==='full'?t.restDay:t.nothing}</div>`}</div>`}).join('')}
+ /* semester by course */
+ {const cs=live(S.courses);if(tab!==''&&!cs.some(c=>c.id===tab))tab=cs[0]?.id??'';$('sem').hidden=!cs.length;
+  const PR=set.per;if(perSel===null||(perSel&&!PR.some(p=>p.a===perSel)))perSel=PR.length?(PR.find(p=>p.b>=now)||PR[PR.length-1]).a:'';const P1=PR.find(p=>p.a===perSel);
+  $('perB').hidden=!PR.length;$('per').innerHTML=PR.map(p=>`<option value="${esc(p.a)}">${esc(p.n)}</option>`).join('')+`<option value="">${t.year}</option>`;$('per').value=perSel;
+  const nxp=P1&&PR[PR.indexOf(P1)+1],lo=P1?.a||set.start,hi0=P1?(nxp?C.add(nxp.a,-1):''):'',inP=d=>!P1||(d>=P1.a&&(!hi0||d<=hi0));
+  $('tabs').innerHTML=`<button data-tab="" aria-pressed="${tab===''}">${t.all}</button>`+cs.map(c=>`<button data-tab="${esc(c.id)}" dir="auto" style="--c:${col(c)}" aria-pressed="${tab===c.id}">${esc(c.n)}</button>`).join('');
+  const on=cs.filter(c=>tab===''||c.id===tab),mt=on.map(c=>{const m0=C.meetings(set,c.n,closed),m=m0.filter(x=>inP(x.d));return{c,m,tp:(c.tp||[]).map(o=>({...o,at:C.topicDate(o,m0,set)})).filter(o=>C.valid(o.at)&&inP(o.at))}}),T0=all.filter(x=>x.ok&&inP(x.due)&&on.some(c=>c.id===x.k));
+  const one=tab!==''&&mt[0],ck=one&&set.cls.filter(c=>c.n===one.c.n);
+  let h=one?`<p class="row" style="margin-bottom:12px">${ck.concat([...new Map(set.mt.filter(m=>m.n===one.c.n&&inP(m.d)).map(m=>[C.day(m.d).getDay()+m.a,{d:C.day(m.d).getDay(),a:m.a,b:m.b}])).values()]).map(c=>`<strong>${fmt(C.add(C.week(now),c.d),{weekday:'long'})} <bdi dir="ltr">${esc(c.a)}–${esc(c.b)}</bdi></strong>`).join('')||`<span class="mute">${t.noCls}</span>`}${one.c.tp?.length?'':`<span class="mute">${t.noTop}</span>`}</p>`:'';
+  if(!C.valid(set.start)&&!T0.length)h+=`<p>${t.noStart}</p>`;
+  else{const base=C.valid(lo)?C.week(lo):C.week(now),stop=[...T0.map(x=>x.due),P1?P1.b:C.valid(set.end)?set.end:base,...mt.flatMap(x=>x.tp.map(o=>o.at))].reduce((a,b)=>b>a?b:a),R=[],nw=C.week(now);let nn=0;
+   for(let w=base,i=0;w<=stop&&i<60;w=C.add(w,7),i++){const e=C.add(w,6),inW=d=>d>=w&&d<=e,after=P1?w>P1.b:C.valid(set.end)&&w>set.end,nm2=c=>tab===''?chip(c)+' ':'';
+    const L=mt.flatMap(({c,m,tp})=>{const ms=m.filter(x=>inW(x.d)),ts=tp.filter(o=>inW(o.at)),used=new Set(),rows=ms.map((x,j)=>{const own=ts.filter(o=>!used.has(o)&&(o.at===x.d||(j===ms.length-1&&o.at>=x.d)||(j===0&&o.at<=x.d)));own.forEach(o=>used.add(o));return{d:x.d,s:`${nm2(c)}${fmt(x.d,{weekday:'short',day:'numeric',month:'numeric'})}${own.length?': '+own.map(o=>`<bdi>${esc(o.t)}</bdi>`).join('; '):''}${x.s?` <span class="mute">(${esc(x.s)})</span>`:''}`}});return[...rows,...ts.filter(o=>!used.has(o)).map(o=>({d:o.at,s:`${nm2(c)}<bdi>${esc(o.t)}</bdi>`}))]}).sort((a,b)=>a.d<b.d?-1:1);
+    const br=[...set.ev.filter(v=>v.nc&&v.a<=e&&v.b>=w).map(v=>v.n),...hol.filter(v=>v.kind==='rest'&&inW(v.d)).map(nm)].filter((v,i,A)=>A.indexOf(v)===i);
+    const D=T0.filter(x=>inW(x.due)).sort((a,b)=>a.due<b.due?-1:1).map(x=>`<li class="${x.done?'done':''}">${nm2(S.courses[x.k])}<strong><bdi class="t">${esc(x.n)}</bdi></strong>, ${fmt(x.due,{weekday:'short',day:'numeric',month:'numeric'})}${x.p!=null?`, ${t.ofGrade(rnd(x.p))}`:''}</li>`);
+    const pw=W.find(x=>x.w===w),hh=pw?on.map(c=>({c,h:pw.parts.filter(p=>S.tasks[p.id].k===c.id).reduce((a,p)=>a+p.h,0)})).filter(x=>x.h):[];
+    if(!L.length&&!D.length&&!hh.length&&!br.length&&w!==nw)continue;
+    R.push({w,h:`<div class="wr${w===nw?' now':''}"><div><strong>${after?t.exP2:C.valid(set.start)?t.wkN(i+1):fmt(w)}</strong><br><span class="small mute">${fmt(w)}</span></div><ul>${br.map(b=>`<li style="color:var(--act)" dir="auto">${esc(b)}</li>`).join('')}${L.map(x=>`<li>${x.s}</li>`).join('')}</ul><ul>${D.join('')}${hh.map(x=>`<li class="mute">${nm2(x.c)}${t.study(rnd(x.h))}</li>`).join('')}</ul></div>`})}
+   const old=R.filter(x=>x.w<nw),cur=R.filter(x=>x.w>=nw);
+   h+=(old.length?`<details${$('semV').querySelector('details')?.open?' open':''}><summary>${t.past(old.length)}</summary>${old.map(x=>x.h).join('')}</details>`:'')+`<div class="wr wh"><span>${t.thW}</span><span>${t.thC}</span><span>${t.thD}</span></div>`+cur.map(x=>x.h).join('')}
+  $('semV').innerHTML=h}
  const P=all.filter(x=>!x.ok).sort(by);
  $('pend').innerHTML=P.map(x=>`<div class="item">${edit===x.id?quote(x)+form(x):`<div class="row sp"><span class="t" dir="auto">${esc(x.n)}</span><strong>${x.due?fmt(x.due,{weekday:'long',day:'numeric',month:'long',year:'numeric'}):''}</strong></div>${meta(x)}${quote(x)}${x.flag?`<p class="warn">${t.flags[x.flag]||''}</p>`:''}<div class="row" style="margin-top:8px">${x.due?btn('approve',x,'main'):''}${btn('edit',x)}${btn('del',x,'quiet')}</div>`}</div>`).join('')||`<p class="item">${t.noPend}</p>`;
  const cs=live(S.courses),f=cs.some(c=>c.id===$('filter').value)?$('filter').value:'';
  $('filter').innerHTML=`<option value="">${t.all}</option>`+cs.map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join('');$('filter').value=f;
  const L=all.filter(x=>x.ok&&(!f||x.k===f)&&(!x.done||$('showDone').checked)).sort(by);let m='';
  $('list').innerHTML=L.map(x=>{const mm=x.due.slice(0,7),hd=mm!==m?`<h3>${fmt(x.due,{month:'long',year:'numeric'})}</h3>`:'';m=mm;const st=plan.first[x.id];
-  return hd+`<div class="item ${x.done?'done':''}">${edit===x.id?form(x):`<div class="line"><input type="checkbox" id="d-${esc(x.id)}" data-done="${esc(x.id)}"${x.done?' checked':''} aria-label="${esc(t.done+': '+x.n)}"><div class="date">${fmt(x.due)}<small>${fmt(x.due,{weekday:'long'})}</small></div><div><span class="t" dir="auto">${esc(x.n)}</span>${meta(x)}${x.done?'':x.due<today()?`<span class="warn">${t.late}</span>`:plan.short[x.id]?`<span class="warn">${t.miss(rnd(plan.short[x.id]))}</span>`:st?`<span class="small">${t.begin(fmt(st))}</span>`:''}</div><div class="acts row" style="flex:none">${btn('edit',x,'quiet')}${btn('del',x,'quiet')}</div></div>`}</div>`}).join('')||`<p class="item">${t.noPlan}</p>`;
+  return hd+`<div class="item ${x.done?'done':''}">${edit===x.id?form(x):`<div class="line"><input type="checkbox" id="d-${esc(x.id)}" data-done="${esc(x.id)}"${x.done?' checked':''} aria-label="${esc(t.done+': '+x.n)}"><div class="date">${fmt(x.due)}<small>${fmt(x.due,{weekday:'long'})}</small></div><div><span class="t" dir="auto">${esc(x.n)}</span>${meta(x)}${x.done?'':x.due<today()?`<span class="warn">${t.late}</span>`:plan.short[x.id]?`<span class="warn">${t.miss(rnd(plan.short[x.id]))}</span>`:st?`<span class="small">${t.begin(fmt(st))}</span>`:''}</div><div class="acts row" style="flex:none">${x.done||demo?'':`<a class="lk" target="_blank" rel="noopener" href="${esc(gl(x))}" aria-label="${esc(t.gcal+': '+x.n)}">${t.gcal}</a>`}${btn('edit',x,'quiet')}${btn('del',x,'quiet')}</div></div>`}</div>`}).join('')||`<p class="item">${t.noPlan}</p>`;
  $('courses').innerHTML=cs.map(c=>{const ps=all.filter(x=>x.k===c.id&&x.p!=null),s=rnd(ps.reduce((a,x)=>a+x.p,0));return `<div class="item"><input id="c-${esc(c.id)}" data-c="${esc(c.id)}" dir="auto" value="${esc(c.n)}" aria-label="${t.course}" style="--c:${col(c)}"><span class="small">${ps.length?`${t.sum(s)}${Math.abs(s-100)>.5?`<br><span class="warn">${t.sumBad}</span>`:''}`:''}</span><button class="quiet" data-dc="${esc(c.id)}" aria-label="${esc(t.del+': '+c.n)}">${t.del}</button></div>`}).join('')||`<p class="item">${t.noC}</p>`;
+ {const MW=[...new Set(S.set.mt.map(m=>m.n))],n=S.set.cls.length+S.set.mt.length;$('clsB').hidden=!n;$('clsS').textContent=t.clsN(n);
+  const row=(n,x,k)=>`<div class="item row sp" style="padding-block:6px"><span><bdi>${esc(n)}</bdi>, ${x}</span><button class="quiet" data-cx="${esc(k)}" aria-label="${esc(t.del+': '+n)}">${t.del}</button></div>`;
+  $('clsL').innerHTML=S.set.cls.map(c=>row(c.n,`${esc(t.weekly(fmt(C.add(C.week(now),c.d),{weekday:'long'})))} <bdi dir="ltr">${esc(c.a)}–${esc(c.b)}</bdi>`,'w:'+c.id)).join('')+MW.map(n=>{const d=S.set.mt.filter(m=>m.n===n).map(m=>m.d).sort();return row(n,t.mtN(d.length,fmt(d[0]),fmt(d[d.length-1])),'d:'+n)}).join('')}
  $('cl').innerHTML=demo?'':cs.map(c=>`<option value="${esc(c.n)}"></option>`).join('');
- for(const k of['name','start','end','exh'])if(document.activeElement!==$(k))$(k).value=S.set[k]??'';
+ for(const k of['name','deg','inst','track','start','end','exh'])if(document.activeElement!==$(k))$(k).value=S.set[k]??'';
  S.set.days.forEach((d,i)=>{$('w'+i).checked=d.c;if(document.activeElement!==$('h'+i))$('h'+i).value=d.h;$('h'+i).disabled=C.resting(S.set,i)});
  $('rest').value=S.set.rest;$('hol').checked=S.set.hol;for(const k of['j','m','c'])$('h'+k).checked=S.set.hs[k];foot()}
 function setup(){const base=C.week(today());$('wd').innerHTML=S.set.days.map((d,i)=>`<fieldset><legend>${fmt(C.add(base,i),{weekday:'long'})}</legend><label class="ck"><input type="checkbox" id="w${i}">${t.classDay}</label><label>${t.freeH}<input type="number" id="h${i}" min="0" max="16" step="0.5"></label></fieldset>`).join('');
+ const mw=$('m-w').value||'0';$('m-w').innerHTML=S.set.days.map((d,i)=>`<option value="${i}">${esc(t.weekly(fmt(C.add(base,i),{weekday:'long'})))}</option>`).join('')+`<option value="">${t.once}</option>`;$('m-w').value=mw;
  const v=$('x-t').value||'exam';$('x-t').innerHTML=['exam','quiz'].map(y=>`<option value="${y}">${t.types[y]}</option>`).join('');$('x-t').value=v}
 
 function setLang(l){lang=l;t=T[l];const r=document.documentElement;r.lang=l;r.dir=l==='he'?'rtl':'ltr';try{localStorage.syllaboostLang=l}catch{}
- document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('paste').placeholder=t.pasteP;$('chart').setAttribute('aria-label',t.chartL);$('logo').textContent=t.logo;$('lang').textContent=t.other;$('lang').lang=l==='he'?'en':'he';$('newForm').hidden=true;if(!ctl)$('msg').textContent='';setup();draw()}
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('paste').placeholder=t.pasteP;$('sch-t').placeholder=t.schX;$('sch-m').textContent='';pv=null;$('sch-v').innerHTML='';$('tabs').setAttribute('aria-label',t.tabsL);$('chart').setAttribute('aria-label',t.chartL);$('logo').textContent=t.logo;$('lang').textContent=t.other;$('lang').lang=l==='he'?'en':'he';$('newForm').hidden=true;if(!ctl)$('msg').textContent='';setup();draw()}
 
 /* reading a syllabus */
 const lib=(src,ok)=>ok()?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script'),no=()=>{clearTimeout(k);s.remove();j({code:'libF'})},k=setTimeout(no,25000);s.src=src;s.onload=()=>{clearTimeout(k);r()};s.onerror=no;document.head.append(s)});
 const CDN='https://cdn.jsdelivr.net/npm/';
 const XL=CDN+'exceljs@4.4.0/dist/exceljs.min.js';
 const asTable=sheets=>({text:sheets.map(R=>R.map(r=>r.filter(Boolean).join(' | ')).join('\n')).join('\n'),images:[],sheets});
+// HTML tables (Word, or pasted from a page, Word or Excel) as plain rows, with merged cells filled in.
+const tablesOf=d=>[...d.querySelectorAll('table')].filter(x=>!x.querySelector('table')).map(x=>{const R=[];[...x.rows].slice(0,2000).forEach((r,i)=>{R[i]??=[];let j=0;for(const c of r.cells){while(R[i][j]!==undefined)j++;const v=[...c.querySelectorAll('p,div,li,br')].length?[...c.childNodes].map(n=>n.textContent).join(' '):c.textContent,w=Math.min(c.colSpan,40),h=Math.min(c.rowSpan||1,x.rows.length-i);for(let a=0;a<h;a++)for(let b=0;b<w;b++)(R[i+a]??=[])[j+b]=v.replace(/\s+/g,' ').trim();j+=w}});return R.map(r=>Array.from(r,v=>v||''))});
 async function readFile(f,maxImg){
  const n=f.name.toLowerCase();if(f.size>25e6)throw{code:'big'};
  if(f.type.startsWith('image/')){if(!maxImg)throw{code:'noText'};return{text:'',images:[f]}}
@@ -667,14 +984,14 @@ async function readFile(f,maxImg){
  if(/\.(txt|md)$/.test(n))return{text:await f.text(),images:[]};
  if(n.endsWith('.docx')){await lib(CDN+'mammoth@1.8.0/mammoth.browser.min.js',()=>window.mammoth);
   const h=(await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()})).value,d=new DOMParser().parseFromString(h,'text/html');
-  d.querySelectorAll('td,th').forEach(e=>e.append(' | '));d.querySelectorAll('p,li,tr,h1,h2,h3,h4').forEach(e=>{if(!e.closest('td,th')||e.matches('tr'))e.append('\n')});return{text:d.body.textContent,images:[]}}
+  const tables=tablesOf(d);d.querySelectorAll('td,th').forEach(e=>e.append(' | '));d.querySelectorAll('p,li,tr,h1,h2,h3,h4').forEach(e=>{if(!e.closest('td,th')||e.matches('tr'))e.append('\n')});return{text:d.body.textContent,images:[],tables}}
  if(!n.endsWith('.pdf'))throw{code:'badFile'};
  await lib(CDN+'pdfjs-dist@3.11.174/build/pdf.min.js',()=>window.pdfjsLib);await lib(CDN+'pdfjs-dist@3.11.174/build/pdf.worker.min.js',()=>window.pdfjsWorker);
  pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+'pdfjs-dist@3.11.174/build/pdf.worker.min.js';
- const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;let text='';
- for(let i=1;i<=Math.min(pdf.numPages,60);i++){const c=await(await pdf.getPage(i)).getTextContent();text+=C.pdfText(c.items)+'\n'}
+ const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise,pages=[];let text='';
+ for(let i=1;i<=Math.min(pdf.numPages,60);i++){const c=await(await pdf.getPage(i)).getTextContent();pages.push(c.items);text+=C.pdfText(c.items)+'\n'}
  if(C.reversedHebrew(text))text=C.unreverse(text);const bad=text.replace(/\s/g,'').length<60*Math.min(pdf.numPages,3)||C.reversedHebrew(text);
- if(!bad)return{text,images:[]};
+ if(!bad)return{text,images:[],pages};
  if(!maxImg)throw{code:'noText'};
  const images=[],k=Math.min(pdf.numPages,maxImg);
  for(let i=1;i<=k;i++){const p=await pdf.getPage(i),v=p.getViewport({scale:1.8}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;images.push(await new Promise(r=>c.toBlob(r,'image/jpeg',.88)))}
@@ -690,8 +1007,9 @@ Rules:
 - Numeric dates such as 5.1 or 05/01 are day then month, unless the syllabus clearly uses month first. Convert a Hebrew calendar date only if you are sure, otherwise date is null.
 - weight is the percent of the final grade as a number, or null. For a group of equal tasks that share one weight, split it.
 - quote is copied word for word, one continuous passage of at most 200 characters, containing the date if there is one.
+- topics lists the lesson or week topics in order, or [] if the syllabus has none.
 - title is short, in the syllabus's own language.
-Reply with only JSON: {"course":"course name","tasks":[{"title":"","type":"reading|exercise|paper|presentation|quiz|exam|other","date":"YYYY-MM-DD or null","week":null,"weight":null,"quote":""}]}
+Reply with only JSON: {"course":"course name","tasks":[{"title":"","type":"reading|exercise|paper|presentation|quiz|exam|other","date":"YYYY-MM-DD or null","week":null,"weight":null,"quote":""}],"topics":[{"number":1,"unit":"week|lesson","date":"YYYY-MM-DD or null","title":""}]}
 ${img?'The syllabus is in the attached page images.':'<syllabus>\n'+text+'\n</syllabus>'}`;
 
 function local(r){const a=[S.set,today(),$('reads').checked];
@@ -708,15 +1026,15 @@ async function scan(jobs){
     const img=r.images.length>0,a=ai?await sample.json(prompt(r.text,img),{signal:mine.signal,...(img?{images:r.images}:{})}):local(r);
     const rows=(Array.isArray(a?.tasks)?a.tasks:[]).filter(x=>x&&typeof x==='object').slice(0,300);
     let name=String(a?.course||j.name.replace(/\.\w+$/,'')).trim().slice(0,100);let n=0;
-    if(rows.length){own();const names=new Set();
-     for(const x of rows){const cn=String(x.course||name).trim().slice(0,100)||name;let id=live(S.courses).find(c=>c.n===cn)?.id;
-      const k=C.toTask({...x,title:x.title||t.types[x.type]||''},r.text,S.set.start,img);
-      if(id&&live(S.tasks).some(o=>o.k===id&&o.n===k.n&&(o.due===k.due||!k.due)))continue;
-      if(!id){id=uid();S.courses[id]={u:Date.now(),n:cn,c:Object.keys(S.courses).length}}
-      S.tasks[uid()]={...k,k:id,u:Date.now()};names.add(cn);n++}
+    const tps=r.sheets&&rows.some(x=>x.course)?[]:ai&&Array.isArray(a?.topics)?a.topics.filter(o=>o&&o.title).slice(0,60).map(o=>({t:String(o.title).slice(0,140),n:Number.isInteger(o.number)?o.number:0,w:o.unit==='week',d:C.valid(o.date)?o.date:''})):C.topics(r.text,S.set,today());
+    if(rows.length||tps.length){own();const names=new Set(),find=cn=>{let c=C.sameCourse(cn,live(S.courses));if(!c){const id=uid();S.courses[id]={u:Date.now(),n:cn,c:Object.keys(S.courses).length};c={id,n:cn}}return c};
+     for(const x of rows){const c=find(String(x.course||name).trim().slice(0,100)||name),m1=C.meetings(S.set,c.n,()=>false)[0],k=C.toTask({...x,title:x.title||t.types[x.type]||''},r.text,m1?C.week(m1.d):S.set.start,img);
+      names.add(c.n);if(live(S.tasks).some(o=>o.k===c.id&&o.n===k.n&&(o.due===k.due||!k.due)))continue;
+      S.tasks[uid()]={...k,k:c.id,u:Date.now()};n++}
+     if(tps.length){const c=find(name);names.add(c.n);S.courses[c.id]={...S.courses[c.id],tp:tps,u:Date.now()};tab=c.id}
      if(names.size>1)name=t.several;else if(names.size)name=[...names][0];
      save();draw()}
-    out.push((n?t.found(n,name):t.zero(j.name))+(cut?t.cut:''));if(n&&!j.file)$('paste').value=''}
+    out.push((n?t.found(n,name):t.zero(tps.length?name:j.name))+(tps.length?t.topN(tps.length):'')+(cut?t.cut:''));if(n&&!j.file)$('paste').value=''}
    catch(e){const c=e?.code;if(c==='cancelled')break;
     if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed','session_expired'].includes(c)){out.push(t.noAI);break}
     if(c==='rate_limited'){out.push(t.rate);break}
@@ -737,7 +1055,49 @@ $('lang').onclick=()=>setLang(lang==='he'?'en':'he');
 $('clear').onclick=()=>{own();S.set.u=Date.now();save();draw();$('me').scrollIntoView()};
 $('chart').onclick=e=>{const b=e.target.closest('[data-w]');if(b){sel=b.dataset.w;draw();$('chart').querySelector(`[data-w="${sel}"]`)?.focus()}};
 const num=(v,d)=>v===''||!(+v>=0)?d:Math.min(16,Math.round(+v*2)/2);
-$('me').onchange=e=>{if(e.target.closest('#evf'))return;own();const o={...S.set,days:S.set.days.map((d,i)=>({c:$('w'+i).checked,h:num($('h'+i).value,d.h)})),name:$('name').value.trim(),exh:num($('exh').value,S.set.exh),rest:$('rest').value,hol:$('hol').checked,hs:{j:$('hj').checked,m:$('hm').checked,c:$('hc').checked},u:Date.now()};
+$('per').onchange=e=>{perSel=e.target.value;draw()};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;draw();[...$('tabs').children].find(x=>x.dataset.tab===tab)?.focus()};
+function preview(p){const L=[...(p.start?[{k:'start',a:p.start,b:t.kStart}]:[]),...(p.end?[{k:'end',a:p.end,b:t.kEnd}]:[]),...(p.inst&&!S.set.inst?[{k:'inst',n:p.inst,b:t.kInst}]:[]),...(p.track&&!S.set.track?[{k:'track',n:p.track,b:t.kTrack}]:[]),...p.per.map(x=>({k:'per',p:x,n:x.n})),...p.cls.map(c=>({k:'cls',c,n:c.n})),...[...new Set(p.mt.map(m=>m.n))].map(n=>({k:'mt',n,m:p.mt.filter(m=>m.n===n)})),...p.ev.map(e=>({k:'ev',e,n:e.n})),...p.exams.map(x=>({k:'ex',x,n:x.n}))];
+ pv=L.length?L:null;$('sch-m').textContent=pv?t.schOk(L.length):t.schNone;const wh=M=>{const g=new Set(M.map(m=>C.day(m.d).getDay()));return[...g].sort().map(i=>fmt(C.add(C.week(today()),i),{weekday:'long'})).join(', ')},df=d=>fmt(d,{day:'numeric',month:'long',year:'numeric'});
+ $('sch-v').innerHTML=pv?L.map((x,i)=>`<label><input type="checkbox" checked data-pi="${i}" aria-label="${esc(t.use+': '+(x.n||x.b))}">${x.n!==undefined?`<input data-pn="${i}" dir="auto" maxlength="100" value="${esc(x.n)}" aria-label="${esc(x.b||(x.k==='ev'?t.evN:x.k==='per'?t.kPer:t.course))}">`:`<b>${x.b}</b>`}<span>${x.b&&x.n!==undefined?x.b:x.k==='per'?`${t.kPer}, ${df(x.p.a)} – ${df(x.p.b)}`:x.k==='mt'?t.mtN(x.m.length,fmt(x.m.map(m=>m.d).sort()[0]),fmt(x.m.map(m=>m.d).sort().pop()),wh(x.m)):x.k==='cls'?`${fmt(C.add(C.week(today()),x.c.d),{weekday:'long'})}, <bdi dir="ltr">${esc(x.c.a)}–${esc(x.c.b)}</bdi>`:x.k==='ev'?`${df(x.e.a)}${x.e.b!==x.e.a?' – '+df(x.e.b):''}, ${x.e.nc?t.kBreak:t.kEv}`:x.k==='ex'?`${t.types[x.x.type]}, ${df(x.x.due)}`:df(x.a)}</span></label>`).join('')+`<button class="main" id="sch-ok" style="margin-top:12px">${t.schAdd}</button>`:'';
+ if(pv)$('sch-ok').onclick=applySch}
+const flags=set=>{if(set.cls.length||set.mt.length)set.days=set.days.map((d,i)=>({...d,c:set.cls.some(c=>c.d===i)||set.mt.filter(m=>C.day(m.d).getDay()===i).length>2}))};
+function applySch(){own();const v=[...$('sch-v').querySelectorAll('[data-pi]')].filter(e=>e.checked).map(e=>pv[+e.dataset.pi]);
+ for(const e of $('sch-v').querySelectorAll('[data-pn]'))pv[+e.dataset.pn].n=e.value.trim();
+ const set={...S.set,cls:[...S.set.cls],ev:[...S.set.ev],mt:[...S.set.mt],per:[...S.set.per],days:S.set.days.map(d=>({...d})),u:Date.now()};
+ const find=n=>{let c=C.sameCourse(n,live(S.courses));if(!c){const id=uid();S.courses[id]={u:Date.now(),n,c:Object.keys(S.courses).length};c={id,n}}return c};let first=null;
+ for(const x of v){if(x.k==='start')set.start=x.a;if(x.k==='end')set.end=x.a;
+  if(x.k==='cls'&&x.n){const c=find(x.n);first??=c.id;set.cls=set.cls.filter(o=>!(o.n===c.n&&o.d===x.c.d&&o.a===x.c.a));set.cls.push({id:uid(),n:c.n,d:x.c.d,a:x.c.a,b:x.c.b})}
+  if(x.k==='inst'||x.k==='track')set[x.k]=x.n;
+  if(x.k==='per'&&x.n)set.per=[...set.per.filter(o=>o.a!==x.p.a),{n:x.n,a:x.p.a,b:x.p.b}];
+  if(x.k==='mt'&&x.n){const c=find(x.n);first??=c.id;const ds=new Set(x.m.map(m=>m.d+m.a));set.mt=[...set.mt.filter(o=>o.n!==c.n||!ds.has(o.d+o.a)),...x.m.map(m=>({n:c.n,d:m.d,a:m.a,b:m.b,s:m.s}))]}
+  if(x.k==='ev'&&x.n&&!set.ev.some(o=>o.n===x.n&&o.a===x.e.a))set.ev.push({id:uid(),n:x.n,a:x.e.a,b:x.e.b,off:false,nc:x.e.nc})
+  if(x.k==='ex'){const c=find(x.n||t.course);if(!live(S.tasks).some(o=>o.k===c.id&&o.due===x.x.due&&o.type===x.x.type))put(uid(),{n:t.types[x.x.type],k:c.id,type:x.x.type,due:x.x.due,p:null,h:C.HOURS[x.x.type],ok:true,done:false,q:x.x.q,flag:'',wk:0})}}
+ set.ev.sort((a,b)=>a.a<b.a?-1:1);set.per.sort((a,b)=>a.a<b.a?-1:1);flags(set);
+ S.set=set;perSel=null;if(first)tab=first;for(const x of live(S.tasks))if(!x.ok&&x.wk&&['week','nodate'].includes(x.flag)){const d=C.weekDue(set.start,x.wk);put(x.id,{due:d,flag:d?'week':'nodate'})}
+ pv=null;$('sch-v').innerHTML='';$('sch-t').value='';save();draw();$('sch-m').textContent=t.schDone;$('sem-h').focus();$('sem').scrollIntoView()}
+$('m-w').onchange=e=>{$('m-dl').hidden=e.target.value!=='';$('m-d').required=e.target.value===''};
+$('man').onsubmit=e=>{e.preventDefault();e.stopPropagation();const n=$('m-n').value.trim(),w=$('m-w').value,a=$('m-a').value,b=$('m-b').value,d=$('m-d').value;if(!n||(w===''&&!C.valid(d)))return;if(b<=a)return toast(t.badT);own();
+ let c=C.sameCourse(n,live(S.courses));if(!c){const id=uid();S.courses[id]={u:Date.now(),n,c:Object.keys(S.courses).length};c={id,n}}
+ const set={...S.set,u:Date.now()};if(w!=='')set.cls=[...set.cls,{id:uid(),n:c.n,d:+w,a,b}];else set.mt=[...set.mt,{n:c.n,d,a,b,s:''}];flags(set);S.set=set;tab=c.id;save();draw();$('m-n').value='';$('m-n').focus();toast(t.added)};
+$('clsL').onclick=e=>{const b=e.target.closest('[data-cx]');if(!b)return;const o=S.set,k=b.dataset.cx,set={...o,u:Date.now()};if(k.startsWith('w:'))set.cls=o.cls.filter(c=>c.id!==k.slice(2));else set.mt=o.mt.filter(m=>m.n!==k.slice(2));flags(set);S.set=set;save();draw();($('clsL').querySelector('button')||$('me-h')).focus();toast(t.deleted,()=>S.set={...o,u:Date.now()+1})};
+const toRows=x=>x.split(/\r?\n/).map(l=>l.split(/\t|\s*\|\s*/).map(c=>c.trim()));
+const merge2=(a,b)=>({cls:[...a.cls,...b.cls],ev:[...a.ev,...b.ev],exams:[...a.exams,...b.exams],mt:[...a.mt,...b.mt],per:[...a.per,...b.per],start:a.start||b.start,end:a.end||b.end});
+function readSch(r){const e={...S.set},n=today(),T=r.tables||r.sheets;let p=null;
+ if(r.pages)p=C.posTable(r.pages,e,n);
+ else if(T?.length){const rest=[];for(const x of T){const g=C.gridTable(x,e,n);if(g)p=p?merge2(p,g):g;else rest.push(x)}if(p&&rest.length)p=merge2(p,C.schedule(rest,e,n));else if(!p)p=C.schedule(T,e,n)}
+ if(!p||(!p.mt.length&&!p.cls.length&&!p.ev.length&&!p.exams.length&&!p.start))p=C.schedule([toRows(r.text)],e,n);
+ for(const x of C.listed(r.text,e,n))if(!p.mt.some(m=>m.n===x.n&&m.d===x.d))p.mt.push(x);
+ if(p.mt.length){const d=p.mt.map(m=>m.d).sort();if(!p.start||d[0]<p.start)p.start=d[0];if(!p.end||d[d.length-1]>p.end)p.end=d[d.length-1]}
+ preview({...p,...C.about(r.text)})}
+let pasted=null;
+$('sch-t').onpaste=e=>{const h=e.clipboardData?.getData('text/html');if(!h||!/<table/i.test(h))return;const d=new DOMParser().parseFromString(h,'text/html'),tables=tablesOf(d);if(!tables.length)return;e.preventDefault();
+ const x=tables.map(R=>R.map(r=>r.join('\t')).join('\n')).join('\n\n');$('sch-t').value=x;pasted={text:x,raw:d.body.textContent,tables}};
+$('sch-go').onclick=()=>$('sch-t').value.trim()?readSch(pasted&&pasted.text===$('sch-t').value?{text:pasted.raw,tables:pasted.tables}:{text:$('sch-t').value}):$('sch-t').focus();
+$('sch-fb').onclick=()=>$('sch-f').click();
+$('sch-f').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('sch-m').textContent=t.reading(f.name);
+ try{const r=await readFile(f,0);readSch(r)}catch(x){$('sch-v').innerHTML='';const c=x?.code;$('sch-m').textContent=c==='libF'?t.libF:['badFile','noText','big'].includes(c)?t[c](f.name):x?.name==='PasswordException'?t.lock(f.name):t.fail(f.name)}};
+$('me').onchange=e=>{if(e.target.closest('#evf,#sch'))return;own();const o={...S.set,days:S.set.days.map((d,i)=>({c:$('w'+i).checked,h:num($('h'+i).value,d.h)})),name:$('name').value.trim(),deg:$('deg').value.trim(),inst:$('inst').value.trim(),track:$('track').value.trim(),exh:num($('exh').value,S.set.exh),rest:$('rest').value,hol:$('hol').checked,hs:{j:$('hj').checked,m:$('hm').checked,c:$('hc').checked},u:Date.now()};
  for(const k of['start','end'])o[k]=C.valid($(k).value)?$(k).value:'';S.set=o;
  if(e.target.id==='start')for(const x of live(S.tasks))if(!x.ok&&x.wk&&['week','nodate'].includes(x.flag)){const d=C.weekDue(o.start,x.wk);put(x.id,{due:d,flag:d?'week':'nodate'})}
  save();draw()};
@@ -757,7 +1117,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-d
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-dc],[data-de]');if(!b)return;
  if(b.dataset.de){const o=S.set.ev;S.set={...S.set,ev:o.filter(x=>x.id!==b.dataset.de),u:Date.now()};save();draw();return toast(t.deleted,()=>S.set={...S.set,ev:o,u:Date.now()+1})}
  // Changing the example turns it into the person's own plan only when they add something real.
- if(b.dataset.dc){if(demo)return toast(t.demo);const id=b.dataset.dc,o=S.courses[id];S.courses[id]={...o,del:true,u:Date.now()};save();draw();return toast(t.deleted,()=>S.courses[id]={...o,u:Date.now()+1})}
+ if(b.dataset.dc){if(demo)return toast(t.demo);const id=b.dataset.dc,o=S.courses[id];const oc=S.set.cls,om=S.set.mt;S.courses[id]={...o,del:true,u:Date.now()};S.set={...S.set,cls:oc.filter(k=>k.n!==o.n),mt:om.filter(k=>k.n!==o.n),u:Date.now()};save();draw();return toast(t.deleted,()=>{S.courses[id]={...o,u:Date.now()+1};S.set={...S.set,cls:oc,mt:om,u:Date.now()+1}})}
  const{a,id}=b.dataset;
  if(a==='cancel'){edit=null;$('newForm').hidden=true;return draw()}
  if(demo)return toast(t.demo);
@@ -769,7 +1129,7 @@ document.addEventListener('change',e=>{const x=e.target;
  if(x.id==='f-k')$('f-cw').hidden=!!x.value;
  if(x.id==='f-type')$('f-h').value=C.HOURS[x.value];
  if(x.dataset.done){if(demo){x.checked=!x.checked;return toast(t.demo)}put(x.dataset.done,{done:x.checked});save();draw();($(x.id)||$('plan-h')).focus()}
- if(x.dataset.c){if(demo){draw();return toast(t.demo)}const c=S.courses[x.dataset.c];if(x.value.trim())S.courses[x.dataset.c]={...c,n:x.value.trim(),u:Date.now()};save();draw()}});
+ if(x.dataset.c){if(demo){draw();return toast(t.demo)}const c=S.courses[x.dataset.c];if(x.value.trim()){const nn=x.value.trim();S.courses[x.dataset.c]={...c,n:nn,u:Date.now()};{const f=l=>l.map(k=>k.n===c.n?{...k,n:nn}:k);S.set={...S.set,cls:f(S.set.cls),mt:f(S.set.mt),u:Date.now()}}}save();draw()}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f)),wasDemo=demo;let k=v.k;
  if(!C.valid(v.due)||!v.n.trim())return;
  if(!k&&!v.cn.trim()){$('f-cn').focus();return}
@@ -780,9 +1140,40 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=Obj
 
 /* export */
 const ready=()=>live(S.tasks).filter(x=>x.ok&&!x.done&&S.courses[x.k]&&!S.courses[x.k].del).sort((a,b)=>a.due<b.due?-1:1);
-$('ics').onclick=async()=>{const L=ready();if(!L.length)return toast(t.noEv);
- const ev=L.flatMap(x=>{const c=S.courses[x.k].n,d=`${t.types[x.type]}${x.p!=null?', '+t.ofGrade(rnd(x.p)):''}`;return[{uid:x.id,date:x.due,title:`${x.n} (${c})`,text:d,alarm:true},...($('starts').checked?Object.entries(plan.days).flatMap(([day,l])=>l.filter(y=>y.id===x.id).map(y=>({uid:x.id+'-'+day,date:day,title:`${t.session}${x.n}, ${rnd(y.h)} ${t.hr} (${c})`,text:d}))):[])]});
- await give('syllaboost.ics',C.ics(ev,t.cal),'text/calendar')};
+$('ics').onclick=async()=>{const now=today(),L=ready(),todo=$('k-a').value==='t',about=x=>`${t.types[x.type]}${x.p!=null?', '+t.ofGrade(rnd(x.p)):''}`,cn=x=>S.courses[x.k].n,ev=[];
+ const nc=d=>S.set.ev.some(e=>(e.off||e.nc)&&e.a<=d&&e.b>=d)||(calHol[d]);
+ if(!demo&&$('k-c').checked)for(const c of live(S.courses))for(const m of C.meetings(S.set,c.n,nc))if(m.d>=now)ev.push({uid:`c-${c.id}-${m.d}`,date:m.d,a:m.a,b:m.b,title:c.n,text:m.s});
+ if($('k-d').checked)for(const x of L)ev.push({uid:x.id,date:x.due,title:`${x.n} (${cn(x)})`,text:about(x),alarm:true});
+ if($('k-s').checked)for(const x of L)for(const[d,l]of Object.entries(plan.days))for(const y of l)if(y.id===x.id)ev.push({uid:x.id+'-'+d,date:d,title:`${t.session}${x.n}, ${rnd(y.h)} ${t.hr} (${cn(x)})`,text:about(x),todo});
+ if(!ev.length)return toast(t.noEv);await give('syllaboost.ics',C.ics(ev,t.cal),'text/calendar')};
+/* sharing: compressed text, readable by any copy of the page */
+const b64=u=>{let x='';for(let i=0;i<u.length;i+=8192)x+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(x).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const pipe=async(d,s)=>new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(s)).arrayBuffer());
+const enc=async o=>'SYL1.'+b64(await pipe(JSON.stringify(o),new CompressionStream('deflate-raw')));
+async function dec(x){x=x.trim();if(x.startsWith('{'))return JSON.parse(x);const m=/SYL1\.([\w-]+)/.exec(x.replace(/\s+/g,''));if(!m)throw{code:'share'};
+ const u=Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),r=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();let n=0;const P=[];
+ for(;;){const{done,value}=await r.read();if(done)break;n+=value.length;if(n>5e6)throw{code:'share'};P.push(value)}return JSON.parse(await new Blob(P).text())}
+const mine=()=>{const o=C.shareOut(S);if(demo||!o.c.length){toast(t.shNo);return null}return o};
+$('sh-c').onclick=async()=>{const o=mine();if(!o)return;try{await navigator.clipboard.writeText(await enc(o));toast(t.shCopied)}catch{toast(t.noCopy)}};
+$('sh-l').hidden=!!window.claude||!/^https?:$/.test(location.protocol);
+$('sh-l').onclick=async()=>{const o=mine();if(!o)return;try{await navigator.clipboard.writeText(location.href.split('#')[0]+'#'+await enc(o));toast(t.shLinked)}catch{toast(t.noCopy)}};
+$('sh-f').onclick=async()=>{const o=mine();if(o)await give('syllaboost-share.json',JSON.stringify(o),'application/json')};
+let got=null;
+async function openShare(x){got=null;$('sh-ok').hidden=true;try{got=C.shareIn(await dec(x))}catch{}
+ if(!got){$('sh-m').textContent=t.shBad;return}
+ $('sh-m').textContent=t.shSum([got.deg,got.track,got.inst].filter(Boolean).join(', '),got.c.length,got.mt.length+got.cls.length,got.t.length);$('sh-ok').hidden=false}
+$('sh-go').onclick=()=>$('sh-t').value.trim()?openShare($('sh-t').value):$('sh-t').focus();
+$('sh-fb').onclick=()=>$('sh-i').click();
+$('sh-i').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)await openShare(f.size<5e6?await f.text():'')};
+$('sh-ok').onclick=()=>{if(!got)return;own();const g=got,m={};got=null;let i=0;
+ for(const c of g.c)if(c.n){let o=live(S.courses).find(x=>x.n===c.n);if(!o){const id=uid()+(i++);S.courses[id]={u:Date.now(),n:c.n,c:Object.keys(S.courses).length};o={id}}m[c.n]=o.id;if(c.tp.length)S.courses[o.id]={...S.courses[o.id],tp:c.tp,u:Date.now()}}
+ const st={...S.set,u:Date.now()};for(const k of['deg','inst','track','start','end'])if(!st[k])st[k]=g[k];
+ const add=(k,f)=>{const h=new Set(st[k].map(f));st[k]=[...st[k],...g[k].filter(x=>!h.has(f(x)))]};
+ add('per',x=>x.a);add('mt',x=>x.n+x.d+x.a);add('ev',x=>x.n+x.a);add('cls',x=>x.n+x.d+x.a);st.cls=st.cls.map(x=>x.id?x:{...x,id:uid()});st.ev=st.ev.map(x=>x.id?x:{...x,id:uid(),off:false});
+ st.per.sort((a,b)=>a.a<b.a?-1:1);st.ev.sort((a,b)=>a.a<b.a?-1:1);flags(st);S.set=st;
+ for(const x of g.t){const{course,...y}=x,k=m[course];if(!live(S.tasks).some(o=>o.k===k&&o.due===y.due&&o.n===y.n))put(uid(),{...y,k,ok:true,done:false,q:'',flag:'',wk:0})}
+ perSel=null;tab=Object.values(m)[0]??null;save();draw();$('sh-ok').hidden=true;$('sh-t').value='';$('sh-m').textContent='';toast(t.shDone);$('me-h').focus();$('me').scrollIntoView()};
+if(!window.claude&&/^#SYL1\./.test(location.hash)){const h=location.hash.slice(1);history.replaceState(null,'',location.pathname+location.search);openShare(h);$('shr').scrollIntoView()}
 const sheet=()=>live(S.tasks).filter(x=>x.ok&&S.courses[x.k]&&!S.courses[x.k].del).sort((a,b)=>a.due<b.due?-1:1).map(x=>[S.courses[x.k].n,x.n,t.types[x.type],x.due,x.p,x.h,x.done?0:C.left(x),plan.first[x.id]||null,x.done?t.done:t.open]);
 $('csv').onclick=async()=>{const R=sheet();if(!R.length)return toast(t.noEv);await give('syllaboost.csv',C.csvText([t.cols,...R]),'text/csv')};
 $('xlsx').onclick=async()=>{const R=sheet();if(!R.length)return toast(t.noEv);let data;
@@ -802,9 +1193,9 @@ $('copy').onclick=async()=>{const L=ready();if(!L.length)return toast(t.noEv);
 
 /* keep a half-filled form when the page is updated */
 const boot=d=>{setLang(T[d?.lang]?d.lang:lang);if(d?.paste){$('paste').value=d.paste;$('pasteBox').open=true}
- for(const k of['x-c','x-d','x-h','e-n','e-a','e-b'])if(d?.[k])$(k).value=d[k];
+ for(const k of['x-c','x-d','x-h','e-n','e-a','e-b','sch-t','m-n','m-a','m-b'])if(d?.[k])$(k).value=d[k];
  if(d?.vals){if(d.edit&&S.tasks[d.edit]){edit=d.edit;draw()}else if(!d.edit)$('new').click();for(const[k,v]of Object.entries(d.vals)){const e=document.querySelector(`form [name="${k}"]`);if(e)e.value=v}if($('f-cw'))$('f-cw').hidden=!!$('f-k').value}};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>{const f=document.querySelector('.item:not([hidden]) form');return{'x-c':$('x-c').value,'x-d':$('x-d').value,'x-h':$('x-h').value,'e-n':$('e-n').value,'e-a':$('e-a').value,'e-b':$('e-b').value,lang,paste:$('paste').value,edit,vals:f?Object.fromEntries(new FormData(f)):null}});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>{const f=document.querySelector('.item:not([hidden]) form');return{'x-c':$('x-c').value,'x-d':$('x-d').value,'x-h':$('x-h').value,'sch-t':$('sch-t').value,'m-n':$('m-n').value,'m-a':$('m-a').value,'m-b':$('m-b').value,'e-n':$('e-n').value,'e-a':$('e-a').value,'e-b':$('e-b').value,lang,paste:$('paste').value,edit,vals:f?Object.fromEntries(new FormData(f)):null}});
 const acc=()=>{const r=document.documentElement,z=$('a-size').value;r.style.fontSize=z+'%';r.toggleAttribute('data-big',+z>115);r.toggleAttribute('data-hc',$('a-hc').checked);r.toggleAttribute('data-sp',$('a-sp').checked)};
 try{const a=JSON.parse(localStorage.syllaboostAcc||'{}');if(a.z)$('a-size').value=a.z;$('a-hc').checked=!!a.hc;$('a-sp').checked=!!a.sp}catch{}acc();
 $('accP').onchange=()=>{acc();try{localStorage.syllaboostAcc=JSON.stringify({z:$('a-size').value,hc:$('a-hc').checked,sp:$('a-sp').checked})}catch{}};
